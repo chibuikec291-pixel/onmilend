@@ -1,0 +1,72 @@
+# ==========================================
+# 🔐 SECRETS & ENVIRONMENT (NEVER COMMIT)
+# ==========================================
+.env
+.env.*
+!.env.example
+!.env.production.example
+
+# ==========================================
+# 🐍 PYTHON / FLASK ARTIFACTS
+# ==========================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual Environments
+venv/
+.venv/
+env/
+ENV/
+
+# ==========================================
+# 🗄️ DATABASES & LOCAL STORAGE
+# ==========================================
+instance/
+*.db
+*.sqlite
+*.sqlite3
+backups/
+
+# ==========================================
+# 📝 LOGS, CACHE & TEMP
+# ==========================================
+*.log
+*.tmp
+*.temp
+.cache/
+.pytest_cache/
+.mypy_cache/
+.flaskenv
+
+# ==========================================
+# 💻 OS & EDITOR FILES
+# ==========================================
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+*~
+
+# VS Code
+.vscode/
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# JetBrains (PyCharm)
+.idea/
+*.iml

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="OmniLend Privacy Policy. Learn how we collect, use, and protect your personal information.">
+    <meta name="robots" content="index, follow">
+    <title>OmniLend | Privacy Policy</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/signup.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Reuse terms.html styles - identical structure */
+        :root { --bg-primary: #0a0a0a; --bg-secondary: #111111; --bg-tertiary: #1a1a1a; --text-primary: #ffffff; --text-secondary: #a0a0a0; --accent: #00E676; --border: #2a2a2a; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: var(--bg-primary); color: var(--text-primary); line-height: 1.7; padding: 24px; }
+        .container { max-width: 800px; margin: 0 auto; }
+        .header { text-align: center; padding: 32px 0; border-bottom: 1px solid var(--border); margin-bottom: 32px; }
+        .header h1 { font-size: 1.8rem; font-weight: 700; margin-bottom: 8px; }
+        .header .updated { color: var(--text-secondary); font-size: 0.9rem; }
+        .section { margin-bottom: 32px; }
+        .section h2 { font-size: 1.3rem; font-weight: 700; margin-bottom: 16px; color: var(--accent); border-left: 3px solid var(--accent); padding-left: 12px; }
+        .section p { margin-bottom: 12px; color: var(--text-secondary); }
+        .section ul { margin-left: 24px; margin-bottom: 12px; color: var(--text-secondary); }
+        .section li { margin-bottom: 6px; }
+        .footer-note { text-align: center; padding: 24px 0; border-top: 1px solid var(--border); color: var(--text-secondary); font-size: 0.9rem; }
+        .footer-note a { color: var(--accent); text-decoration: none; }
+        @media (max-width: 640px) { body { padding: 16px; } .header h1 { font-size: 1.5rem; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Privacy Policy</h1>
+            <p class="updated">Last updated: {{ now.strftime('%B %d, %Y') }}</p>
+        </header>
+
+        <div class="section">
+            <h2>1. Information We Collect</h2>
+            <p>We collect information you provide directly to us, such as when you create an account, verify your identity, or contact support.</p>
+            <ul>
+                <li><strong>Account Information:</strong> Email address, username, role preference</li>
+                <li><strong>Verification Data:</strong> Secure authentication sequences (never stored in plain text)</li>
+                <li><strong>Usage Data:</strong> IP address, browser type, pages visited, timestamps</li>
+                <li><strong>Transaction History:</strong> Balance changes, deposit/withdrawal records</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>2. How We Use Your Information</h2>
+            <p>We use collected information to:</p>
+            <ul>
+                <li>Provide, maintain, and improve the Service</li>
+                <li>Verify your identity and secure your account</li>
+                <li>Process transactions and maintain account history</li>
+                <li>Communicate service updates, security notices, and support responses</li>
+                <li>Comply with legal obligations and prevent fraud</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>3. Data Security</h2>
+            <p>We implement industry-standard technical and organizational measures to protect your information, including encryption in transit, access controls, and regular security assessments.</p>
+            <p><strong>Note:</strong> No method of electronic transmission or storage is 100% secure. While we strive to protect your data, we cannot guarantee absolute security.</p>
+        </div>
+
+        <div class="section">
+            <h2>4. Data Retention</h2>
+            <p>We retain your information only as long as necessary to fulfill the purposes outlined in this policy, comply with legal obligations, resolve disputes, and enforce agreements.</p>
+            <p>You may request account deletion at any time via your dashboard or by contacting support. Some data may be retained for legal/compliance purposes after deletion.</p>
+        </div>
+
+        <div class="section">
+            <h2>5. Third-Party Services</h2>
+            <p>We use trusted third-party services to operate the Service:</p>
+            <ul>
+                <li><strong>Email Delivery:</strong> Resend.com for verification and notifications</li>
+                <li><strong>Hosting & Infrastructure:</strong> Render, Railway, or similar cloud providers</li>
+                <li><strong>Error Monitoring:</strong> Sentry.io for application stability</li>
+            </ul>
+            <p>These partners are contractually obligated to protect your data and may only use it to provide services to OmniLend.</p>
+        </div>
+
+        <div class="section">
+            <h2>6. Your Rights</h2>
+            <p>Depending on your jurisdiction, you may have the right to:</p>
+            <ul>
+                <li>Access, correct, or delete your personal information</li>
+                <li>Request a copy of your data in a portable format</li>
+                <li>Object to or restrict certain processing activities</li>
+                <li>Withdraw consent where processing is consent-based</li>
+            </ul>
+            <p>To exercise these rights, contact us at <a href="mailto:privacy@omnilend.app">privacy@omnilend.app</a>.</p>
+        </div>
+
+        <div class="section">
+            <h2>7. Changes to This Policy</h2>
+            <p>We may update this Privacy Policy periodically. Material changes will be notified via email or in-app notice at least 30 days before taking effect.</p>
+        </div>
+
+        <footer class="footer-note">
+            Questions? <a href="mailto:support@omnilend.app">Contact Support</a> | 
+            <a href="{{ url_for('basic.terms') }}">Terms of Service</a> | 
+            <a href="{{ url_for('basic.risk') }}">Risk Disclosure</a>
+        </footer>
+    </div>
+</body>
+</html>

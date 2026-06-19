@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OmniLend | Secure Gate</title>
+    <!-- <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"> -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+    /* ==========================================================================
+       RESPONSIVE DEFI GATEWAY INTERFACE LAYOUT
+       ========================================================================== */
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        background-color: #000000;
+        color: #FFFFFF;
+        font-family: 'Segoe UI', Roboto, -apple-system, sans-serif;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px; /* Optimized padding context for mobile screens */
+    }
+
+    /* Cohesive Split Window Wrapper Structure */
+    .gateway-container {
+        width: 100%;
+        max-width: 1200px;
+        display: grid;
+        grid-template-columns: 1fr; /* Strict single column default for mobile first */
+        gap: 32px;
+        background: #0a0e17;
+        border: 1px solid #1F293D;
+        border-radius: 24px;
+        padding: 24px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        overflow: hidden; /* Prevent inner layouts from bleeding out */
+    }
+
+    /* --- WALLET CONTAINER RESET (Guards Responsive Boundaries) --- */
+    .wallet-grid {
+        width: 100% !important;
+        min-width: 0; /* Breaks rigid grid layouts down to fluid widths */
+    }
+
+    /* --- TRUST & EDUCATION VALUE PROP BAR --- */
+    .trust-sidebar {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .trust-sidebar .brand {
+        font-size: 1.4rem;
+        font-weight: 800;
+        color: #FFFFFF;
+        margin-bottom: 20px;
+        letter-spacing: -0.5px;
+    }
+
+    .trust-sidebar .brand span {
+        color: #00E676;
+    }
+
+    .trust-sidebar h1 {
+        font-size: 1.8rem; /* Scaled down slightly for perfect mobile headers fit */
+        font-weight: 700;
+        line-height: 1.2;
+        margin-bottom: 14px;
+        background: linear-gradient(135deg, #FFFFFF 0%, #8E9AA7 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .trust-sidebar p {
+        color: #8E9AA7;
+        font-size: 0.95rem;
+        line-height: 1.5;
+        margin-bottom: 28px;
+    }
+
+    /* Reassuring bullet indicators */
+    .trust-bullet {
+        display: flex;
+        gap: 14px;
+        margin-bottom: 16px;
+        align-items: flex-start;
+    }
+
+    .trust-bullet i {
+        color: #00E676;
+        font-size: 1.1rem;
+        margin-top: 2px;
+        background: rgba(0, 230, 118, 0.1);
+        padding: 8px;
+        border-radius: 8px;
+        flex-shrink: 0; /* Block icons from squishing down on wrap lines */
+    }
+
+    .trust-bullet-text h4 {
+        font-size: 1rem;
+        color: #FFFFFF;
+        font-weight: 600;
+        margin-bottom: 4px;
+    }
+
+    .trust-bullet-text p {
+        font-size: 0.85rem;
+        color: #8E9AA7;
+        margin-bottom: 0;
+        line-height: 1.4;
+    }
+
+    /* --- Wallet Selection --- */
+.wallet-page { min-height: 100vh; display: flex; align-items: center; }
+.selection-wrapper { padding: 40px 0; width: 100%; }
+.selection-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 60px; }
+.wallet-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
+.wallet-card { background: rgba(255, 255, 255, 0.02); backdrop-filter: blur(15px); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 24px; padding: 40px 30px; text-align: center; cursor: pointer; transition: 0.4s; position: relative; }
+.wallet-card:hover { transform: translateY(-10px); border-color: var(--primary); }
+.wallet-icon { font-size: 3.5rem; margin-bottom: 20px; }
+.wallet-card img { width: 60px; }
+
+
+    /* ==========================================================================
+       DESKTOP BREAKPOINT SCALE UP (Transforms layout back to split panels)
+       ========================================================================== */
+    @media (min-width: 992px) {
+        .gateway-container {
+            grid-template-columns: 40% 60%;
+            padding: 45px;
+            gap: 45px;
+        }
+        .trust-sidebar {
+            border-right: 1px solid #1F293D;
+            padding-right: 40px;
+        }
+        .trust-sidebar h1 {
+            font-size: 2.2rem;
+        }
+        .trust-sidebar p {
+            font-size: 1.05rem;
+        }
+    }
+
+    @media (max-width: 768px){
+         /* WALLET SELECTION PAGE  */
+ .wallet-selection {
+        padding: 100px 0 60px;
+        text-align: center;
+    }
+
+    .wallet-selection h2 {
+        font-size: 1.8rem;
+        margin-bottom: 10px;
+    }
+
+    .wallet-grid {
+        display: grid;
+        /* Two equal columns */
+        grid-template-columns: 1fr 1fr; 
+        gap: 12px;
+        padding: 0 15px;
+        margin-top: 30px;
+    }
+
+    .wallet-card {
+        height: 100%;
+        background: #0a0d10;
+        border: 1px solid rgba(255, 255, 255, 0.8);
+        border-radius: 16px;
+        padding: 25px 15px;
+        display: flex;
+        justify-content: center;
+        flex-direction: column;
+        align-items: center;
+        transition: 0.3s;
+    }
+
+    /* .wallet-card span-badge {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background: var(--primary);
+        color: var(--primary);
+        padding: 4px 8px;
+        margin-bottom: 10px;
+        border-radius: 12px;
+        font-size: 0.65rem;
+        font-weight: 700;
+        box-shadow: 0 0 10px rgba(0, 255, 163, 0.5);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    } */
+
+    .span-badge {
+        display: inline-block;
+        font-size: 0.6rem;
+        background: rgba(0, 255, 163, 0.1);
+        color: #00ffa3;
+        padding: 4px 10px;
+        border-radius: 100px;
+        border: 1px solid rgba(0, 255, 163, 0.2);
+        margin-bottom: 15px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-weight: 700;
+    }
+        
+
+    /* Make the icons pop */
+    .wallet-card img {
+        width: 55px;
+        height: 55px;
+        margin-bottom: 15px;
+        filter: drop-shadow(0 0 15px rgba(0, 255, 163, 0.15));
+    }
+
+    .wallet-card h3 {
+        font-size: 1.1rem;
+        /* margin: 12px 0px 5px; */
+        margin-bottom: 4px;
+        color: #fff;
+        font-weight: 500;
+    }
+    .wallet-card p {
+        font-size: 0.7rem;
+        line-height: 1.3;
+        color: #888;
+        max-width: 90%;
+    }
+    .wallet-card:active {
+        background: rgba(0, 255, 163, 0.5);
+        border-color: var(--primary);
+        box-shadow: 0 0 20px rgba(0, 255, 163, 0.1);
+        transform: scale(0.97); /* Slight shrink on tap */
+    }
+    }
+</style>
+</head>
+<body>
+
+    <div class="gateway-container">
+        
+        <div class="trust-sidebar">
+            <div class="brand">Omni<span>Lend</span></div>
+            <h1>Connect Your Web3 Identity</h1>
+            <p>Initialize encrypted interaction pipelines directly with decentralized liquidity deployment grids.</p>
+            
+            <div class="trust-bullet">
+                <i class="fa-solid fa-shield-halved"></i>
+                <div class="trust-bullet-text">
+                    <h4>Non-Custodial Integrity</h4>
+                    <p>OmniLend never accesses or caches private key sequences. You maintain absolute custody over capital allocations throughout protocol runs.</p>
+                </div>
+            </div>
+
+            <div class="trust-bullet">
+                <i class="fa-solid fa-code-compare"></i>
+                <div class="trust-bullet-text">
+                    <h4>Audited Smart Execution</h4>
+                    <p>Operations run safely via decentralized, immutable core nodes, eliminating operational points-of-failure and middleman extraction risks.</p>
+                </div>
+            </div>
+
+            <div class="trust-bullet">
+                <i class="fa-solid fa-signature"></i>
+                <div class="trust-bullet-text">
+                    <h4>Secure Node Signatures</h4>
+                    <p>Connecting your interface merely requests structural address visibility permission—zero gas operations execute without explicit manual verification.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="wallet-grid">
+            
+            <div class="wallet-card" onclick="window.location.href='/sync'">
+                <span class="span-badge">Most Popular</span>
+                <div class="wallet-icon"><img src="{{ url_for('static', filename='Pins/Meta-1.jpg') }}" alt=""></div>
+                <h3>MetaMask</h3>
+                <p>Ethereum & EVM Chains</p>
+            </div>
+
+            <div class="wallet-card" onclick="window.location.href='/sync'">
+                <div class="wallet-icon"><img src="{{ url_for('static', filename='Pins/trustlogo.png.jpeg') }}" alt=""></div>
+                <h3>Trust Wallet</h3>
+                <p>Multi-Chain Mobile App</p>
+            </div>
+
+            <div class="wallet-card" onclick="window.location.href='/sync'">
+                <div class="wallet-icon"><img src="{{ url_for('static', filename='Pins/WhatsApp Image 2026-04-25 at 12.17.28 AM.jpeg') }}" alt=""></div>
+                <h3>Exodus</h3>
+                <p>Desktop & Mobile Self-Custody</p>
+            </div>
+
+            <div class="wallet-card" onclick="window.location.href='/sync'">
+                <div class="wallet-icon"><img src="{{ url_for('static', filename='Pins/WhatsApp Image 2026-04-25 at 12.23.16 AM.jpeg') }}" alt=""></div>
+                <h3>Phantom</h3>
+                <p>Solana & Polygon Ecosystem</p>
+            </div>
+
+            <div class="wallet-card" onclick="window.location.href='/sync'">
+                <div class="wallet-icon"><img src="{{ url_for('static', filename='Pins/WhatsApp Image 2026-04-25 at 12.07.16 AM.jpeg') }}" alt=""></div>
+                <h3>Electrum</h3>
+                <p>Advanced Bitcoin Cold Storage</p>
+            </div>
+
+            <div class="wallet-card" onclick="window.location.href='/sync'">
+                <div class="wallet-icon"><img src="{{ url_for('static', filename='Pins/WhatsApp Image 2026-04-24 at 1.27.01 AM.jpeg') }}" alt=""></div>
+                <h3>Coinbase Wallet</h3>
+                <p>Hardware Cold Storage</p>
+            </div>
+
+            <div class="wallet-card" onclick="window.location.href='/sync'">
+                <div class="wallet-icon">🔗</div>
+                <h3>WalletConnect</h3>
+                <p>Open Protocol Connection</p>
+            </div>
+
+            <div class="wallet-card" onclick="window.location.href='/sync'">
+                <div class="wallet-icon"><img src="{{ url_for('static', filename='Pins/Atomic..png') }}" alt="Atomic Wallet"></div>
+                <h3>Atomic Wallet</h3>
+                <p>Decentralized Staking App</p>
+            </div>
+            
+        </div>
+
+    </div>
+
+</body>
+</html>

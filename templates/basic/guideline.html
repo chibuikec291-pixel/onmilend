@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="OmniLend secure onboarding guide. Verify your account, complete your profile, and access decentralized lending services.">
+    <meta name="keywords" content="DeFi, lending, borrowing, secure onboarding, account verification, yield, blockchain finance">
+    <meta name="robots" content="index, follow">
+    <title>OmniLend | Account Verification Guide</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/signup.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #000000;
+            color: #FFFFFF;
+            margin: 0;
+            line-height: 1.6;
+        }
+        
+        .guide-wrapper-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            position: relative;
+        }
+        
+        .mesh-bg-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 50% 50%, rgba(0, 230, 118, 0.08) 0%, transparent 60%);
+            z-index: 1;
+            pointer-events: none;
+        }
+        
+        .guide-content {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 700px;
+        }
+        
+        .guide-card {
+            background: rgba(10, 14, 23, 0.8);
+            border: 1px solid #1F293D;
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+        }
+        
+        .guide-header {
+            text-align: center;
+            margin-bottom: 32px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid #1F293D;
+        }
+        
+        .guide-header .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            color: #FFFFFF;
+            margin-bottom: 12px;
+        }
+        
+        .guide-header .logo span {
+            color: #00E676;
+        }
+        
+        .guide-header h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #FFFFFF;
+        }
+        
+        .guide-header p {
+            color: #8E9AA7;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+        
+        .steps-list {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+        
+        .step-item {
+            display: flex;
+            gap: 16px;
+            padding: 20px;
+            background: rgba(15, 20, 32, 0.6);
+            border: 1px solid #1F293D;
+            border-radius: 16px;
+            transition: border-color 0.2s ease;
+        }
+        
+        .step-item:hover {
+            border-color: rgba(0, 230, 118, 0.4);
+        }
+        
+        .step-number {
+            flex-shrink: 0;
+            width: 36px;
+            height: 36px;
+            background: rgba(0, 230, 118, 0.15);
+            border: 1px solid rgba(0, 230, 118, 0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: #00E676;
+        }
+        
+        .step-content h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .step-content h3 i {
+            color: #00E676;
+            font-size: 1rem;
+        }
+        
+        .step-content p {
+            color: #8E9AA7;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+        
+        .step-content strong {
+            color: #FFFFFF;
+            font-weight: 600;
+        }
+        
+        .role-split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 12px;
+        }
+        
+        .role-box {
+            background: rgba(10, 14, 23, 0.8);
+            border: 1px solid #1F293D;
+            border-radius: 12px;
+            padding: 14px;
+        }
+        
+        .role-box h4 {
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .role-box h4 .badge {
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+        
+        .badge.lender { 
+            background: rgba(0, 230, 118, 0.15); 
+            color: #00E676; 
+            border: 1px solid rgba(0, 230, 118, 0.3);
+        }
+        
+        .badge.borrower { 
+            background: rgba(255, 56, 96, 0.15); 
+            color: #ff3860; 
+            border: 1px solid rgba(255, 56, 96, 0.3);
+        }
+        
+        .role-box p {
+            font-size: 0.85rem;
+            color: #8E9AA7;
+            line-height: 1.5;
+            margin: 0;
+        }
+        
+        .security-note {
+            background: rgba(0, 230, 118, 0.1);
+            border: 1px solid rgba(0, 230, 118, 0.2);
+            border-radius: 12px;
+            padding: 14px;
+            margin-top: 20px;
+            font-size: 0.85rem;
+            color: #8E9AA7;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+        
+        .security-note i {
+            margin-top: 2px;
+            flex-shrink: 0;
+            color: #00E676;
+        }
+        
+        .cta-section {
+            text-align: center;
+            margin-top: 32px;
+            padding-top: 24px;
+            border-top: 1px solid #1F293D;
+        }
+        
+        .cta-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 32px;
+            background: #00E676;
+            color: #000000;
+            border: none;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            width: 100%;
+            max-width: 300px;
+        }
+        
+        .cta-btn:hover {
+            background: #00cc66;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 230, 118, 0.3);
+        }
+        
+        .cta-btn:active {
+            transform: translateY(0);
+        }
+        
+        .footer-note {
+            color: #8E9AA7;
+            font-size: 0.85rem;
+            margin-top: 20px;
+            text-align: center;
+        }
+        
+        .footer-note a {
+            color: #00E676;
+            text-decoration: none;
+        }
+        
+        .footer-note a:hover {
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 640px) {
+
+            body, html {overflow-x: none;
+                width:100vw;
+            }
+            .guide-card {
+                padding: 32px 24px;
+            }
+            
+            .role-split {
+                grid-template-columns: 1fr;
+            }
+            
+            .guide-header h1 {
+                font-size: 1.3rem;
+            }
+            
+            .step-item {
+                padding: 16px;
+            }
+            .cta-section {
+                padding-top: 16px;
+                border-top: 1px solid #1F293D;
+                width: 70%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="guide-wrapper-container">
+        <div class="mesh-bg-overlay"></div>
+        
+        <div class="guide-content">
+            <div class="guide-card">
+                
+                <div class="guide-header">
+                    <div class="logo">OMNI<span>LEND</span></div>
+                    <h1>Account Verification Guide</h1>
+                    <p>Complete these steps to securely activate your OmniLend account and access decentralized lending services.</p>
+                </div>
+
+                <div class="steps-list">                    
+                    <!-- Step 1: Verification Sequence -->
+                    <div class="step-item">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h3><i class="fa-solid fa-shield-check"></i> Verify Your Account</h3>
+                            <p>
+                                Enter your secure verification sequence to authenticate your session. This step ensures only authorized users can access OmniLend services.
+                            </p>
+                            <p style="margin-bottom: 0;">
+                                <small style="color: #8E9AA7;"><i class="fa-solid fa-circle-info" style="margin-right: 4px;"></i>Verification data is processed securely and never stored in plain text.</small>
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Profile Setup -->
+                    <div class="step-item">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h3><i class="fa-solid fa-user-gear"></i> Complete Your Profile</h3>
+                            <p>
+                                Provide your account details to finalize registration. Select your role (<strong>Lender</strong> or <strong>Borrower</strong>), enter your email, and configure your initial preferences.
+                            </p>
+                            <p style="margin-bottom: 0;">
+                                <small style="color: #8E9AA7;"><i class="fa-solid fa-check-circle" style="margin-right: 4px; color: #00E676;"></i>You'll receive a verification email to confirm your account.</small>
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Validation Period -->
+                    <div class="step-item">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h3><i class="fa-solid fa-hourglass-half"></i> Activation Window</h3>
+                            <p>
+                                After verification, your account enters a standard <strong>24-hour activation period</strong>. Next steps depend on your selected role:
+                            </p>
+                            <div class="role-split">
+                                <div class="role-box">
+                                    <h4><span class="badge lender">Lender</span></h4>
+                                    <p>Once activated, your allocated funds will be available for yield-generating opportunities within the protocol.</p>
+                                </div>
+                                <div class="role-box">
+                                    <h4><span class="badge borrower">Borrower</span></h4>
+                                    <p>After activation, you may submit collateral requests through your dashboard for review and approval.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="security-note">
+                    <i class="fa-solid fa-lock"></i>
+                    <span><strong>Security Notice:</strong> OmniLend employs industry-standard security practices. Always access the platform via official channels and keep your account credentials confidential.</span>
+                </div>
+
+                <div class="cta-section">
+                    <a href="/wallet_selection" class="cta-btn">
+                        <i class="fa-solid fa-arrow-right"></i>
+                        Proceed to Verification
+                    </a>
+                    <p class="footer-note">
+                        Already verified? <a href="/login">Access Dashboard</a>
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

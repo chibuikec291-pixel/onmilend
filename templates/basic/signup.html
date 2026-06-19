@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="Create your OmniLend account to access decentralized lending and borrowing">
+    <meta name="theme-color" content="#000000">
+    <!-- ✅ REMOVED inline CSP meta tag - server header in app.py handles this globally -->
+    
+    <title>OmniLend | Create Account</title>
+    
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" 
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" 
+      integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" 
+      crossorigin="anonymous" 
+      referrerpolicy="no-referrer">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💚</text></svg>">
+    
+    <!-- Styles -->
+    <style>
+        /* ========================================
+           DESIGN TOKENS & CORE VARIABLES
+           ======================================== */
+        :root {
+            /* Colors */
+            --color-bg: #000000;
+            --color-surface: rgba(10, 14, 23, 0.85);
+            --color-input: #121824;
+            --color-border: #1F293D;
+            --color-border-focus: rgba(0, 230, 118, 0.5);
+            --color-text: #FFFFFF;
+            --color-text-muted: #8E9AA7;
+            --color-accent: #00E676;
+            --color-accent-hover: #00cc66;
+            --color-error: #FF3860;
+            --color-warning: #F59E0B;
+            --color-success: #10B981;
+            
+            /* Shadows & Glow */
+            --shadow-card: 0 25px 50px rgba(0, 0, 0, 0.6);
+            --glow-accent: 0 0 20px rgba(0, 230, 118, 0.25);
+            --glow-focus: 0 0 0 3px rgba(0, 230, 118, 0.15);
+            
+            /* Spacing & Radius */
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+            --space-xs: 8px;
+            --space-sm: 12px;
+            --space-md: 16px;
+            --space-lg: 24px;
+            --space-xl: 32px;
+            --space-2xl: 48px;
+            
+            /* Typography */
+            --font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            --text-xs: 0.75rem;
+            --text-sm: 0.875rem;
+            --text-base: 1rem;
+            --text-lg: 1.125rem;
+            --text-xl: 1.25rem;
+            --text-2xl: 1.5rem;
+            --text-3xl: 1.875rem;
+            
+            /* Transitions */
+            --transition-fast: 150ms ease;
+            --transition-normal: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-slow: 350ms cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* ========================================
+           GLOBAL RESET & BASE STYLES
+           ======================================== */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.6;
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: var(--space-md);
+            background-image: radial-gradient(circle at 50% 50%, rgba(0, 230, 118, 0.08) 0%, transparent 65%);
+            background-attachment: fixed;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* ========================================
+           LAYOUT COMPONENTS
+           ======================================== */
+        .signup-card {
+            display: flex;
+            width: 100%;
+            max-width: 1024px;
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-card);
+            backdrop-filter: blur(12px);
+            animation: cardEntrance var(--transition-slow);
+        }
+
+        @keyframes cardEntrance {
+            from { opacity: 0; transform: translateY(24px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Sidebar */
+        .signup-sidebar {
+            width: 42%;
+            background: linear-gradient(180deg, rgba(13, 19, 33, 0.95) 0%, rgba(5, 8, 16, 0.98) 100%);
+            padding: var(--space-xl) var(--space-lg);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border-right: 1px solid var(--color-border);
+            position: relative;
+        }
+
+        .signup-sidebar::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 30% 20%, rgba(0, 230, 118, 0.1), transparent 45%);
+            pointer-events: none;
+        }
+
+        .signup-brand {
+            position: relative;
+            z-index: 2;
+        }
+
+        .signup-brand .logo {
+            font-size: var(--text-xl);
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: var(--space-lg);
+        }
+
+        .signup-brand .logo span { color: var(--color-accent); }
+
+        .signup-hero {
+            position: relative;
+            z-index: 2;
+            margin-bottom: var(--space-xl);
+        }
+
+        .signup-hero h2 {
+            font-size: var(--text-2xl);
+            font-weight: 700;
+            margin-bottom: var(--space-sm);
+            line-height: 1.3;
+        }
+
+        .signup-hero p {
+            color: var(--color-text-muted);
+            font-size: var(--text-sm);
+            line-height: 1.6;
+        }
+
+        .wallet-status {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            padding: var(--space-sm) var(--space-md);
+            background: var(--color-input);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            font-family: ui-monospace, SFMono-Regular, monospace;
+            font-size: var(--text-xs);
+            color: var(--color-text-muted);
+        }
+
+        .wallet-status .dot {
+            width: 8px;
+            height: 8px;
+            background: var(--color-accent);
+            border-radius: 50%;
+            box-shadow: 0 0 12px var(--color-accent);
+            flex-shrink: 0;
+        }
+
+        /* Form Section */
+        .signup-form-section {
+            width: 58%;
+            padding: var(--space-2xl) var(--space-xl);
+        }
+
+        .form-header { margin-bottom: var(--space-lg); }
+        .form-header h1 {
+            font-size: var(--text-2xl);
+            font-weight: 700;
+            margin-bottom: var(--space-xs);
+            letter-spacing: -0.4px;
+        }
+        .form-header p {
+            color: var(--color-text-muted);
+            font-size: var(--text-sm);
+        }
+
+        /* Role Switcher */
+        .role-switcher {
+            position: relative;
+            display: flex;
+            background: var(--color-input);
+            padding: 4px;
+            border-radius: var(--radius-md);
+            margin-bottom: var(--space-lg);
+            border: 1px solid var(--color-border);
+        }
+
+        .role-switcher button {
+            flex: 1;
+            background: transparent;
+            border: none;
+            padding: var(--space-sm) var(--space-md);
+            color: var(--color-text-muted);
+            font-family: inherit;
+            font-size: var(--text-sm);
+            font-weight: 600;
+            cursor: pointer;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-xs);
+            border-radius: var(--radius-sm);
+            transition: color var(--transition-fast);
+        }
+
+        .role-switcher button.active { color: #000000; }
+        .role-switcher button i { font-size: var(--text-base); }
+
+        .role-switcher .track {
+            position: absolute;
+            top: 4px;
+            left: 4px;
+            width: calc(50% - 4px);
+            height: calc(100% - 8px);
+            background: var(--color-accent);
+            border-radius: var(--radius-sm);
+            z-index: 1;
+            transition: transform var(--transition-slow);
+            box-shadow: var(--glow-accent);
+        }
+
+        .role-switcher[data-active="borrower"] .track {
+            transform: translateX(100%);
+        }
+
+        /* Form Fields */
+        .form-group { margin-bottom: var(--space-md); }
+        
+        .form-label {
+            display: block;
+            font-size: var(--text-xs);
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: var(--color-text-muted);
+            margin-bottom: var(--space-xs);
+            font-weight: 600;
+        }
+
+        .input-field {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-field i {
+            position: absolute;
+            left: var(--space-md);
+            color: var(--color-text-muted);
+            font-size: var(--text-base);
+            pointer-events: none;
+            transition: color var(--transition-fast);
+        }
+
+        .input-field input,
+        .input-field select {
+            width: 100%;
+            padding: var(--space-sm) var(--space-md) var(--space-sm) calc(var(--space-md) * 2 + 16px);
+            background: var(--color-input);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            color: var(--color-text);
+            font-family: inherit;
+            font-size: var(--text-base);
+            outline: none;
+            transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+        }
+
+        .input-field select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238E9AA7' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right var(--space-md) center;
+            padding-right: var(--space-xl);
+        }
+
+        .input-field input:focus,
+        .input-field select:focus {
+            border-color: var(--color-accent);
+            box-shadow: var(--glow-focus);
+        }
+
+        .input-field input:focus + i,
+        .input-field select:focus + i { color: var(--color-accent); }
+
+        .input-error {
+            display: none;
+            color: var(--color-error);
+            font-size: var(--text-xs);
+            margin-top: var(--space-xs);
+            margin-left: calc(var(--space-md) * 2 + 16px);
+        }
+
+        .input-field.error input,
+        .input-field.error select {
+            border-color: var(--color-error);
+        }
+
+        .input-field.error .input-error { display: block; }
+
+        /* Password Strength */
+        .password-meter {
+            margin-top: var(--space-xs);
+            margin-left: calc(var(--space-md) * 2 + 16px);
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+
+        .password-meter .bar {
+            flex: 1;
+            height: 4px;
+            background: var(--color-input);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .password-meter .fill {
+            height: 100%;
+            width: 0;
+            background: var(--color-error);
+            border-radius: 2px;
+            transition: width var(--transition-fast), background var(--transition-fast);
+        }
+
+        .password-meter .fill.weak { width: 33%; background: var(--color-error); }
+        .password-meter .fill.medium { width: 66%; background: var(--color-warning); }
+        .password-meter .fill.strong { width: 100%; background: var(--color-success); }
+
+        .password-meter .label {
+            font-size: var(--text-xs);
+            color: var(--color-text-muted);
+            min-width: 48px;
+        }
+
+        /* Dynamic Sections */
+        .section-toggle {
+            overflow: hidden;
+            transition: max-height var(--transition-normal), opacity var(--transition-normal);
+        }
+
+        .section-toggle.hidden {
+            max-height: 0;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* Terms & Submit */
+        .form-terms {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-sm);
+            margin: var(--space-lg) 0;
+            font-size: var(--text-sm);
+            color: var(--color-text-muted);
+        }
+
+        .form-terms input {
+            margin-top: 3px;
+            accent-color: var(--color-accent);
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+        }
+
+        .form-terms a {
+            color: var(--color-accent);
+            text-decoration: none;
+        }
+        .form-terms a:hover { text-decoration: underline; }
+
+        .form-submit {
+            width: 100%;
+            padding: var(--space-sm) var(--space-lg);
+            background: var(--color-accent);
+            border: none;
+            border-radius: var(--radius-md);
+            color: #000000;
+            font-family: inherit;
+            font-size: var(--text-base);
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-sm);
+            transition: background var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .form-submit::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left var(--transition-slow);
+        }
+
+        .form-submit:hover::before { left: 100%; }
+        .form-submit:hover {
+            background: var(--color-accent-hover);
+            transform: translateY(-2px);
+            box-shadow: var(--glow-accent);
+        }
+        .form-submit:active { transform: translateY(0); }
+        .form-submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .form-submit .spinner {
+            display: none;
+            width: 18px; height: 18px;
+            border: 2px solid rgba(0,0,0,0.3);
+            border-top-color: #000;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        .form-submit.loading .spinner { display: block; }
+        .form-submit.loading .btn-text,
+        .form-submit.loading .btn-icon { display: none; }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .form-footer {
+            text-align: center;
+            margin-top: var(--space-lg);
+            font-size: var(--text-sm);
+            color: var(--color-text-muted);
+        }
+
+        .form-footer a {
+            color: var(--color-accent);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .form-footer a:hover { text-decoration: underline; }
+
+        /* Alert Banner */
+        .alert {
+            display: none;
+            padding: var(--space-sm) var(--space-md);
+            background: rgba(245, 158, 11, 0.12);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            border-radius: var(--radius-md);
+            margin-bottom: var(--space-md);
+            font-size: var(--text-sm);
+            color: var(--color-warning);
+        }
+
+        .alert.error {
+            background: rgba(255, 56, 96, 0.12);
+            border-color: rgba(255, 56, 96, 0.3);
+            color: var(--color-error);
+        }
+
+        .alert.success {
+            background: rgba(16, 185, 129, 0.12);
+            border-color: rgba(16, 185, 129, 0.3);
+            color: var(--color-success);
+        }
+
+        .alert.show { display: flex; align-items: flex-start; gap: var(--space-sm); }
+        .alert i { margin-top: 2px; flex-shrink: 0; }
+
+        /* ========================================
+           RESPONSIVE BREAKPOINTS
+           ======================================== */
+        @media (max-width: 880px) {
+            .signup-card {
+                flex-direction: column;
+                max-width: 480px;
+            }
+            .signup-sidebar {
+                width: 100%;
+                padding: var(--space-lg) var(--space-md);
+                border-right: none;
+                border-bottom: 1px solid var(--color-border);
+                text-align: center;
+            }
+            .signup-hero h2 { font-size: var(--text-xl); }
+            .wallet-status { justify-content: center; }
+            .signup-form-section {
+                width: 100%;
+                padding: var(--space-xl) var(--space-lg);
+            }
+            .form-header h1 { font-size: var(--text-xl); }
+        }
+
+        @media (max-width: 420px) {
+            body { padding: var(--space-xs); }
+            .signup-card { border-radius: var(--radius-lg); }
+            .signup-sidebar, .signup-form-section { padding: var(--space-lg) var(--space-md); }
+            .form-header h1 { font-size: var(--text-lg); }
+            .role-switcher button { font-size: var(--text-xs); padding: var(--space-xs) var(--space-sm); }
+            .form-submit { padding: var(--space-sm); font-size: var(--text-sm); }
+        }
+
+        /* ========================================
+           ACCESSIBILITY ENHANCEMENTS
+           ======================================== */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px; height: 1px;
+            padding: 0; margin: -1px;
+            overflow: hidden; clip: rect(0,0,0,0);
+            white-space: nowrap; border: 0;
+        }
+
+        input:focus-visible,
+        select:focus-visible,
+        button:focus-visible {
+            outline: 2px solid var(--color-accent);
+            outline-offset: 2px;
+        }
+
+        button:disabled {
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+    <main class="signup-card" role="main">
+        <!-- Sidebar: Brand & Context -->
+        <aside class="signup-sidebar" aria-label="Platform information">
+            <div class="signup-brand">
+                <div class="logo" aria-label="OmniLend">Omni<span>Lend</span></div>
+            </div>
+            
+            <div class="signup-hero">
+                <h2>Global Decentralized Liquidity</h2>
+                <p>Access secure crypto-backed borrowing or earn high-tier yields on idle assets instantly.</p>
+            </div>
+            
+            <div class="wallet-status" aria-live="polite">
+                <span class="dot" aria-hidden="true"></span>
+                <span id="wallet-address" aria-label="Connected wallet address">0x71C...49a2</span>
+            </div>
+        </aside>
+
+        <!-- Form Section -->
+        <section class="signup-form-section">
+            <header class="form-header">
+                <h1>Create Your Account</h1>
+                <p>Select your primary protocol interface to configure your dashboard.</p>
+            </header>
+
+            <!-- Role Switcher -->
+            <div class="role-switcher" role="tablist" aria-label="Account type selection" data-active="lender">
+                <button type="button" 
+                        class="active" 
+                        role="tab" 
+                        aria-selected="true" 
+                        aria-controls="lender-fields"
+                        data-role="lender"
+                        id="tab-lender">
+                    <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
+                    <span>Invest / Lend</span>
+                </button>
+                <button type="button" 
+                        role="tab" 
+                        aria-selected="false" 
+                        aria-controls="borrower-fields"
+                        data-role="borrower"
+                        id="tab-borrower">
+                    <i class="fa-solid fa-hand-holding-dollar" aria-hidden="true"></i>
+                    <span>Borrow</span>
+                </button>
+                <div class="track" aria-hidden="true"></div>
+            </div>
+
+            <!-- Alert Container -->
+            <div id="form-alert" class="alert" role="alert" aria-live="assertive">
+                <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
+                <span id="alert-message"></span>
+            </div>
+
+            <!-- Signup Form -->
+            <form id="signup-form" 
+                  action="/api/signup" 
+                  method="POST" 
+                  autocomplete="off" 
+                  novalidate
+                  aria-describedby="form-alert">
+                
+                <!-- ✅ FIX: CSRF Token - use value directly (not as function call) -->
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                
+                <!-- Hidden role field for backend -->
+                <input type="hidden" name="account_role" id="account-role" value="lender">
+
+                <!-- Username -->
+                <div class="form-group">
+                    <label class="form-label" for="username">Username</label>
+                    <div class="input-field">
+                        <i class="fa-regular fa-user" aria-hidden="true"></i>
+                        <input type="text" 
+                               id="username" 
+                               name="username"
+                               placeholder="e.g., satoshi_lend" 
+                               required 
+                               minlength="3" 
+                               maxlength="24" 
+                               pattern="^[a-zA-Z0-9_]+$"
+                               autocomplete="username"
+                               aria-describedby="username-error">
+                    </div>
+                    <span id="username-error" class="input-error" role="alert">Username must be 3-24 characters, letters/numbers/underscores only</span>
+                </div>
+
+                <!-- Email -->
+                <div class="form-group">
+                    <label class="form-label" for="email">Email Address</label>
+                    <div class="input-field">
+                        <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+                        <input type="email" 
+                               id="email" 
+                               name="email"
+                               placeholder="name@domain.com" 
+                               required
+                               autocomplete="email"
+                               aria-describedby="email-error">
+                    </div>
+                    <span id="email-error" class="input-error" role="alert">Please enter a valid email address</span>
+                </div>
+
+                <!-- Password -->
+                <div class="form-group">
+                    <label class="form-label" for="password">Security Password</label>
+                    <div class="input-field">
+                        <i class="fa-solid fa-lock" aria-hidden="true"></i>
+                        <input type="password" 
+                               id="password" 
+                               name="password"
+                               placeholder="••••••••••••" 
+                               required 
+                               minlength="8"
+                               autocomplete="new-password"
+                               aria-describedby="password-error password-strength">
+                    </div>
+                    <span id="password-error" class="input-error" role="alert">Password must be at least 8 characters</span>
+                    <div class="password-meter" id="password-strength" aria-live="polite">
+                        <div class="bar"><div class="fill" id="strength-fill"></div></div>
+                        <span class="label" id="strength-label">Strength</span>
+                    </div>
+                </div>
+
+                <!-- Lender Fields -->
+                <div id="lender-fields" class="section-toggle" role="region" aria-labelledby="tab-lender">
+                    <div class="form-group">
+                        <label class="form-label" for="asset-class">Preferred Supplying Asset</label>
+                        <div class="input-field">
+                            <i class="fa-solid fa-coins" aria-hidden="true"></i>
+                            <select id="asset-class" name="supply_asset">
+                                <option value="usdc">USDC (Stablecoin)</option>
+                                <option value="usdt">USDT (Stablecoin)</option>
+                                <option value="eth">Ethereum (ETH)</option>
+                                <option value="wbtc">Wrapped Bitcoin (WBTC)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="lend-allocation">Initial Target Allocation (USD)</label>
+                        <div class="input-field">
+                            <i class="fa-solid fa-dollar-sign" aria-hidden="true"></i>
+                            <input type="number" 
+                                   id="lend-allocation" 
+                                   name="initial_allocation"
+                                   placeholder="e.g., 5000" 
+                                   min="100" 
+                                   step="100"
+                                   inputmode="decimal">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Borrower Fields -->
+                <div id="borrower-fields" class="section-toggle hidden" role="region" aria-labelledby="tab-borrower" aria-hidden="true">
+                    <div class="form-group">
+                        <label class="form-label" for="collateral-type">Primary Collateral Asset</label>
+                        <div class="input-field">
+                            <i class="fa-solid fa-vault" aria-hidden="true"></i>
+                            <select id="collateral-type" name="collateral_asset">
+                                <option value="eth">Ethereum (ETH)</option>
+                                <option value="eth">Tron (Trc)</option>
+                                <option value="wbtc">Wrapped Bitcoin (WBTC)</option>
+                                <option value="sol">Solana (SOL)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="borrow-asset">Desired Loan Currency</label>
+                        <div class="input-field">
+                            <i class="fa-solid fa-money-bill-transfer" aria-hidden="true"></i>
+                            <select id="borrow-asset" name="loan_asset">
+                                <option value="usdc">USDC Stablecoin</option>
+                                <option value="usdt">USDT Stablecoin</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Terms Agreement -->
+                <label class="form-terms">
+                    <input type="checkbox" id="terms" name="terms_accepted" required aria-describedby="terms-error">
+                    <span>I agree to the <a href="/terms" target="_blank" rel="noopener">Terms of Service</a> and <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a>. I understand OmniLend is a non-custodial protocol.</span>
+                </label>
+                <span id="terms-error" class="input-error" role="alert" style="margin-left: 24px;">You must accept the terms to continue</span>
+
+                <!-- Submit Button -->
+                <button type="submit" class="form-submit" id="submit-btn" aria-busy="false">
+                    <span class="btn-text">Create Account</span>
+                    <i class="fa-solid fa-arrow-right btn-icon" aria-hidden="true"></i>
+                    <div class="spinner" aria-hidden="true"></div>
+                </button>
+            </form>
+
+            <footer class="form-footer">
+                Already have an account? <a href="/login" aria-label="Go to login page">Unlock Console</a>
+            </footer>
+
+            <!-- ✅ Legal Footer -->
+<footer style="text-align: center; padding: 24px 0; border-top: 1px solid var(--border, #2a2a2a); margin-top: 40px; color: var(--text-secondary, #a0a0a0); font-size: 0.85rem;">
+    <div style="display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-bottom: 8px;">
+        <a href="{{ url_for('basic.terms') }}" style="color: var(--accent, #00E676); text-decoration: none;">Terms</a>
+        <a href="{{ url_for('basic.privacy') }}" style="color: var(--accent, #00E676); text-decoration: none;">Privacy</a>
+        <a href="{{ url_for('basic.risk') }}" style="color: var(--accent, #00E676); text-decoration: none;">Risks</a>
+        <a href="mailto:support@omnilend.app" style="color: var(--accent, #00E676); text-decoration: none;">Support</a>
+    </div>
+    <div>&copy; {{ now.year if now else 2024 }} OmniLend. All rights reserved.</div>
+</footer>
+        </section>
+    </main>
+
+    <!-- Application Logic -->
+  <script>
+        /**
+         * OmniLend Signup Module
+         * Industry-standard implementation:
+         * - Zero client-side credential storage
+         * - Secure form submission to Flask backend
+         * - Accessible, modular, async-ready
+         */           
+        (function() {
+            'use strict';
+
+            // DOM References
+            const elements = {
+                form: document.getElementById('signup-form'),
+                submitBtn: document.getElementById('submit-btn'),
+                alert: document.getElementById('form-alert'),
+                alertMsg: document.getElementById('alert-message'),
+                roleSwitcher: document.querySelector('.role-switcher'),
+                roleTabs: document.querySelectorAll('.role-switcher [role="tab"]'),
+                roleInput: document.getElementById('account-role'),
+                lenderFields: document.getElementById('lender-fields'),
+                borrowerFields: document.getElementById('borrower-fields'),
+                password: document.getElementById('password'),
+                strengthFill: document.getElementById('strength-fill'),
+                strengthLabel: document.getElementById('strength-label'),
+                terms: document.getElementById('terms'),
+                username: document.getElementById('username'),
+                email: document.getElementById('email')
+            };
+            
+
+            // State
+            let isSubmitting = false;
+
+            // ========================================
+            // UTILITY FUNCTIONS
+            // ========================================
+            
+            const utils = {
+                // Show alert message
+                showAlert: (message, type = 'info') => {
+                    elements.alert.className = `alert ${type} show`;
+                    elements.alertMsg.textContent = message;
+                    elements.alert.setAttribute('aria-hidden', 'false');
+                    
+                    // Auto-hide success messages after 5s
+                    if (type === 'success') {
+                        setTimeout(() => {
+                            elements.alert.classList.remove('show');
+                            elements.alert.setAttribute('aria-hidden', 'true');
+                        }, 5000);
+                    }
+                },
+
+                // Hide alert
+                hideAlert: () => {
+                    elements.alert.classList.remove('show');
+                    elements.alert.setAttribute('aria-hidden', 'true');
+                },
+
+                // Validate email format
+                isValidEmail: (email) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email),
+
+                // Calculate password strength (0-3)
+                getPasswordStrength: (password) => {
+                    let score = 0;
+                    if (password.length >= 8) score++;
+                    if (/[A-Z]/.test(password) && /[a-z]/.test(password)) score++;
+                    if (/\d/.test(password) && /[^A-Za-z0-9]/.test(password)) score++;
+                    return score;
+                },
+
+                // Update password strength UI
+                updatePasswordStrength: (password) => {
+                    const strength = utils.getPasswordStrength(password);
+                    const fill = elements.strengthFill;
+                    const label = elements.strengthLabel;
+                    
+                    fill.className = 'fill';
+                    if (strength === 0) {
+                        label.textContent = 'Strength';
+                        label.style.color = 'var(--color-text-muted)';
+                    } else if (strength === 1) {
+                        fill.classList.add('weak');
+                        label.textContent = 'Weak';
+                        label.style.color = 'var(--color-error)';
+                    } else if (strength === 2) {
+                        fill.classList.add('medium');
+                        label.textContent = 'Good';
+                        label.style.color = 'var(--color-warning)';
+                    } else {
+                        fill.classList.add('strong');
+                        label.textContent = 'Strong';
+                        label.style.color = 'var(--color-success)';
+                    }
+                },
+
+                // Toggle section visibility with animation
+                toggleSection: (section, show) => {
+                    if (show) {
+                        section.classList.remove('hidden');
+                        section.setAttribute('aria-hidden', 'false');
+                    } else {
+                        section.classList.add('hidden');
+                        section.setAttribute('aria-hidden', 'true');
+                    }
+                },
+
+                // Set button loading state
+                setLoading: (loading) => {
+                    isSubmitting = loading;
+                    elements.submitBtn.classList.toggle('loading', loading);
+                    elements.submitBtn.disabled = loading;
+                    elements.submitBtn.setAttribute('aria-busy', loading.toString());
+                },
+
+                // ✅ NEW: Highlight field with error state
+                highlightFieldError: (fieldId, isError) => {
+                    const field = document.getElementById(fieldId);
+                    const wrapper = field?.closest('.input-field');
+                    if (wrapper) {
+                        wrapper.classList.toggle('error', isError);
+                    }
+                },
+
+                // ✅ NEW: Clear all field errors
+                clearFieldErrors: () => {
+                    ['username', 'email', 'password'].forEach(id => {
+                        utils.highlightFieldError(id, false);
+                    });
+                    const termsError = document.getElementById('terms-error');
+                    if (termsError) termsError.style.display = 'none';
+                }
+            };
+
+            // ========================================
+            // EVENT HANDLERS
+            // ========================================
+
+            // Role switching
+            elements.roleTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const role = tab.dataset.role;
+                    
+                    // Update tab states
+                    elements.roleTabs.forEach(t => {
+                        t.classList.remove('active');
+                        t.setAttribute('aria-selected', 'false');
+                    });
+                    tab.classList.add('active');
+                    tab.setAttribute('aria-selected', 'true');
+                    
+                    // Update switcher track
+                    elements.roleSwitcher.dataset.active = role;
+                    
+                    // Update hidden input for form submission
+                    elements.roleInput.value = role;
+                    
+                    // Toggle field sections
+                    if (role === 'lender') {
+                        utils.toggleSection(elements.lenderFields, true);
+                        utils.toggleSection(elements.borrowerFields, false);
+                    } else {
+                        utils.toggleSection(elements.lenderFields, false);
+                        utils.toggleSection(elements.borrowerFields, true);
+                    }
+                });
+            });
+
+            // Password strength meter
+            if (elements.password) {
+                elements.password.addEventListener('input', (e) => {
+                    utils.updatePasswordStrength(e.target.value);
+                });
+            }
+
+            // Real-time field validation (UX only)
+            const validateField = (field, validator) => {
+                const wrapper = field.closest('.input-field');
+                
+                field.addEventListener('blur', () => {
+                    if (field.value && !validator(field.value)) {
+                        wrapper?.classList.add('error');
+                    } else {
+                        wrapper?.classList.remove('error');
+                    }
+                });
+                
+                field.addEventListener('input', () => {
+                    if (wrapper?.classList.contains('error') && validator(field.value)) {
+                        wrapper.classList.remove('error');
+                    }
+                });
+            };
+
+            // Initialize field validators
+            if (elements.username) {
+                validateField(elements.username, val => /^[a-zA-Z0-9_]{3,24}$/.test(val));
+            }
+            if (elements.email) {
+                validateField(elements.email, utils.isValidEmail);
+            }
+            if (elements.password) {
+                validateField(elements.password, val => val.length >= 8);
+            }
+
+            // Form submission
+            if (elements.form) {
+                elements.form.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    utils.hideAlert();
+                    utils.clearFieldErrors(); // ✅ Clear previous errors
+
+                    // Prevent duplicate submissions
+                    if (isSubmitting) return;
+
+                    // Client-side validation
+                    const formData = new FormData(elements.form);
+                    const errors = [];
+
+                    // Username
+                    const username = formData.get('username');
+                    if (!/^[a-zA-Z0-9_]{3,24}$/.test(username)) {
+                        errors.push('Invalid username format');
+                        utils.highlightFieldError('username', true);
+                    }
+
+                    // Email
+                    const email = formData.get('email');
+                    if (!utils.isValidEmail(email)) {
+                        errors.push('Invalid email address');
+                        utils.highlightFieldError('email', true);
+                    }
+
+                    // Password
+                    const password = formData.get('password');
+                    if (password.length < 8) {
+                        errors.push('Password must be at least 8 characters');
+                        utils.highlightFieldError('password', true);
+                    }
+
+                    // Terms
+                    if (!elements.terms?.checked) {
+                        errors.push('You must accept the terms');
+                        const termsError = document.getElementById('terms-error');
+                        if (termsError) termsError.style.display = 'block';
+                    }
+
+                    // Show errors if any
+                    if (errors.length > 0) {
+                        utils.showAlert(errors[0], 'error');
+                        return;
+                    }
+
+                    // Begin submission
+                    utils.setLoading(true);
+
+                    try {
+                        // Submit to Flask backend
+                        const response = await fetch(elements.form.action, {
+                            method: 'POST',
+                            body: formData,
+                            headers: {
+                                'Accept': 'application/json',
+                                'X-Requested-With': 'XMLHttpRequest'
+                            },
+                            credentials: 'same-origin'
+                        });
+
+                        // ✅ FIX: Safely parse JSON response
+                        let result;
+                        const contentType = response.headers.get('content-type');
+                        if (contentType && contentType.includes('application/json')) {
+                            result = await response.json();
+                        } else {
+                            const text = await response.text();
+                            console.error('Non-JSON response:', text.substring(0, 300));
+                            throw new Error('Server returned non-JSON response');
+                        }
+
+                        if (response.ok && result.success) {
+                            // Handle email verification requirement
+                            if (result.requires_verification) {
+                                utils.showAlert(result.message || 'Account created! Please check your email to verify.', 'success');
+                                
+                                // Save initial data for UI (will be overwritten by DB after verification)
+                                const role = formData.get('account_role');
+                                localStorage.setItem('omnilend_user_role', role);
+                                if (role === 'lender') {
+                                    const allocationInput = document.getElementById('lend-allocation');
+                                    localStorage.setItem('omnilend_balance', allocationInput ? parseFloat(allocationInput.value) || 0 : 0);
+                                }
+                                
+                                // Redirect to login page after 3s
+                                setTimeout(() => {
+                                    window.location.href = '/login';
+                                }, 3000);
+                            } else {
+                                // Fallback flow (if verification is disabled)
+                                utils.showAlert('Account created successfully. Redirecting...', 'success');
+                                const role = formData.get('account_role');
+                                localStorage.setItem('omnilend_user_role', role);
+                                setTimeout(() => window.location.href = `/dashboard?role=${role}`, 1500);
+                            }
+                        } else {
+                            // ✅ Handle backend validation errors with field-specific feedback
+                            const message = result.error || 'Unable to create account. Please try again.';
+                            
+                            // Highlight the specific field that caused the error
+                            if (message.includes('Username already taken')) {
+                                utils.highlightFieldError('username', true);
+                                utils.showAlert('That username is already registered. Please choose another.', 'error');
+                            } else if (message.includes('Email already registered')) {
+                                utils.highlightFieldError('email', true);
+                                utils.showAlert('That email is already registered. Try logging in instead.', 'error');
+                            } else if (message.includes('Missing fields')) {
+                                utils.showAlert('Please fill in all required fields.', 'error');
+                            } else {
+                                utils.showAlert(message, 'error');
+                            }
+                        }
+                    } catch (error) {
+                        console.error('Submission error:', error);
+                        
+                        // User-friendly messages for common errors
+                        if (error.message && error.message.includes('Unexpected token')) {
+                            utils.showAlert('Server error. Please try again in a moment.', 'error');
+                        } else if (error.name === 'TypeError' || error.message.includes('Network')) {
+                            utils.showAlert('Network error. Please check your connection and try again.', 'error');
+                        } else {
+                            utils.showAlert('Unable to create account. Please try again.', 'error');
+                        }
+                    } finally {
+                        utils.setLoading(false);
+                    }
+                });
+            }
+
+            // Initialize password strength on load if field exists
+            if (elements.password && elements.password.value) {
+                utils.updatePasswordStrength(elements.password.value);
+            }
+
+            // Wallet address simulation (replace with real wallet connection)
+            const walletAddr = document.getElementById('wallet-address');
+            if (walletAddr && walletAddr.textContent.includes('Wallet:')) {
+                walletAddr.textContent = walletAddr.textContent.replace('Wallet: ', '');
+            }
+
+        })();
+    </script>
+</body>
+</html>

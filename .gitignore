@@ -1,0 +1,33 @@
+﻿# 🔐 Secrets & Environment
+.env
+.env.*
+!.env.example
+
+# 🗄️ Databases & Local Storage
+instance/
+*.db
+*.sqlite
+backups/
+
+# 🐍 Python Artifacts
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+venv/
+.venv/
+
+# 📁 Local/Unused Files
+script/
+inspect_db.py
+*.log
+.cache/
+.flaskenv
+
+# 💻 OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

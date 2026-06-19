@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>OmniLend | Service Temporarily Unavailable</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/signup.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #111111;
+            --bg-tertiary: #1a1a1a;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0a0;
+            --accent: #00E676;
+            --accent-hover: #00c966;
+            --border: #2a2a2a;
+            --warning: #ffaa00;
+            --danger: #ff4444;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+        
+        .error-container {
+            text-align: center;
+            max-width: 520px;
+            width: 100%;
+        }
+        
+        .error-icon {
+            font-size: 4rem;
+            color: var(--danger);
+            margin-bottom: 24px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(0.98); }
+        }
+        
+        .error-code {
+            font-size: 6rem;
+            font-weight: 800;
+            letter-spacing: -4px;
+            color: var(--text-secondary);
+            line-height: 1;
+            margin-bottom: 8px;
+            opacity: 0.6;
+        }
+        
+        .error-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--text-primary);
+        }
+        
+        .error-message {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            margin-bottom: 32px;
+            line-height: 1.7;
+        }
+        
+        .error-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 28px;
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-2px);
+        }
+        
+        .btn-primary {
+            background: var(--accent);
+            color: #000;
+            border: none;
+        }
+        
+        .btn-primary:hover {
+            background: var(--accent-hover);
+            color: #000;
+        }
+        
+        .status-box {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 24px;
+            text-align: left;
+        }
+        
+        .status-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .status-row:last-child { border-bottom: none; }
+        
+        .status-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        
+        .status-value {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        .status-value.healthy { color: var(--accent); }
+        .status-value.checking { color: var(--warning); }
+        
+        .footer-note {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            margin-top: 24px;
+        }
+        
+        .footer-note a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        
+        .footer-note a:hover { text-decoration: underline; }
+        
+        /* Mobile adjustments */
+        @media (max-width: 480px) {
+            .error-code { font-size: 4.5rem; letter-spacing: -2px; }
+            .error-title { font-size: 1.5rem; }
+            .error-message { font-size: 0.95rem; }
+            .btn { padding: 12px 24px; font-size: 0.9rem; }
+            .status-row { flex-direction: column; align-items: flex-start; gap: 4px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="error-container">
+        <!-- Animated error icon -->
+        <div class="error-icon">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+        </div>
+        
+        <!-- Large error code -->
+        <div class="error-code">500</div>
+        
+        <!-- Clear title -->
+        <h1 class="error-title">Service Temporarily Unavailable</h1>
+        
+        <!-- Helpful message (scanner-safe, no technical details) -->
+        <p class="error-message">
+            Our systems are experiencing a brief interruption. Our team has been notified and is working to restore full service.
+        </p>
+        
+        <!-- Status indicator (for transparency) -->
+        <div class="status-box">
+            <div class="status-row">
+                <span class="status-label">System Status</span>
+                <span class="status-value checking">Investigating</span>
+            </div>
+            <div class="status-row">
+                <span class="status-label">Estimated Resolution</span>
+                <span class="status-value">&lt; 15 minutes</span>
+            </div>
+            <div class="status-row">
+                <span class="status-label">Reference ID</span>
+                <span class="status-value">{{ request.id if request.id else 'OML-' + (now|default('now'))[:8] }}</span>
+            </div>
+        </div>
+        
+        <!-- Action buttons -->
+        <div class="error-actions">
+            <a href="/" class="btn btn-primary">
+                <i class="fa-solid fa-house"></i>
+                Return to Homepage
+            </a>
+            <a href="/login" class="btn">
+                <i class="fa-solid fa-right-to-bracket"></i>
+                Access Your Account
+            </a>
+            <button onclick="window.location.reload()" class="btn">
+                <i class="fa-solid fa-rotate-right"></i>
+                Try Again
+            </button>
+        </div>
+        
+        <!-- Support link (scanner-safe) -->
+        <p class="footer-note">
+            Need immediate assistance? <a href="mailto:support@omnilend.app">Contact Support</a>
+        </p>
+        
+        <!-- Security notice (optional, builds trust) -->
+        <p class="footer-note" style="margin-top: 8px; font-size: 0.8rem; opacity: 0.8;">
+            <i class="fa-solid fa-lock" style="margin-right: 4px;"></i>
+            Your data remains secure. No action is required on your part.
+        </p>
+    </div>
+
+    <script>
+        // Optional: Auto-reload after 60 seconds if user stays on page
+        setTimeout(() => {
+            if (document.visibilityState === 'visible') {
+                console.log('🔄 Auto-retrying connection...');
+                // Could fetch /health here and redirect if healthy
+            }
+        }, 60000);
+        
+        // Optional: Log error to analytics (if configured)
+        if (typeof gtag !== 'undefined') {
+            gtag('event', 'error_500', {
+                'event_category': 'system',
+                'event_label': window.location.pathname
+            });
+        }
+    </script>
+</body>
+</html>

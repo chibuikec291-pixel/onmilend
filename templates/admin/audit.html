@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OmniLend Admin | Audit Logs</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0a0a; --bg-secondary: #111111; --bg-tertiary: #1a1a1a;
+            --text-primary: #ffffff; --text-secondary: #a0a0a0;
+            --accent: #00E676; --accent-hover: #00c966;
+            --border: #2a2a2a; --success: #00E676; --warning: #ffaa00;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: var(--bg-primary); color: var(--text-primary); line-height: 1.6; min-height: 100vh; }
+        .container { max-width: 1400px; margin: 0 auto; padding: 24px; }
+        .tab-btn { padding: 8px 16px; color: var(--text-secondary); text-decoration: none; border-radius: 8px; font-weight: 600; font-size: 14px; transition: all 0.2s; }
+        .tab-btn:hover { color: var(--text-primary); background: var(--bg-tertiary); }
+        .tab-btn.active { color: #000; background: var(--accent); }
+        .admin-header { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--border); margin-bottom: 24px; }
+        .admin-header h1 { font-size: 24px; font-weight: 700; color: var(--accent); }
+        .admin-header a { color: var(--text-secondary); text-decoration: none; font-size: 14px; }
+        .stats-card { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 12px; padding: 16px 24px; margin-bottom: 24px; display: inline-block; }
+        .stats-card .label { font-size: 12px; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.5px; }
+        .stats-card .value { font-size: 24px; font-weight: 700; color: var(--accent); }
+        .table-container { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+        table { width: 100%; border-collapse: collapse; font-size: 14px; }
+        th { background: var(--bg-tertiary); padding: 16px; text-align: left; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.5px; font-size: 12px; }
+        td { padding: 16px; border-top: 1px solid var(--border); color: var(--text-primary); }
+        tr:hover { background: var(--bg-tertiary); }
+        .badge { display: inline-block; padding: 4px 8px; border-radius: 6px; font-size: 12px; font-weight: 600; }
+        .badge-update { background: rgba(0, 230, 118, 0.15); color: var(--success); }
+        .empty { text-align: center; padding: 40px; color: var(--text-secondary); }
+        @media (max-width: 768px) { table { font-size: 13px; } th, td { padding: 12px 8px; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Navigation Tabs -->
+        <nav style="display: flex; gap: 8px; margin-bottom: 24px; border-bottom: 1px solid var(--border); padding-bottom: 12px;">
+            <a href="{{ url_for('admin.dashboard') }}" class="tab-btn {{ 'active' if request.endpoint == 'admin.dashboard' else '' }}">👥 Users</a>
+            <a href="{{ url_for('admin.audit_logs') }}" class="tab-btn {{ 'active' if request.endpoint == 'admin.audit_logs' else '' }}">📜 Audit Logs</a>
+        </nav>
+
+        <header class="admin-header">
+            <h1>📜 Audit Trail</h1>
+            <a href="{{ url_for('basic.logout') }}">Log Out</a>
+        </header>
+
+        <div class="stats-card">
+            <div class="label">Total Logged Actions</div>
+            <div class="value">{{ stats.total_logs }}</div>
+        </div>
+
+        <div class="table-container">
+            {% if logs %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Timestamp (UTC)</th>
+                        <th>Admin</th>
+                        <th>Target User</th>
+                        <th>Action</th>
+                        <th>Change</th>
+                        <th>Reason</th>
+                        <th>IP Address</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for log in logs %}
+                    <tr>
+                        <td>{{ log.created_at.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+                        <td>{{ log.admin_email }}</td>
+                        <td>{{ log.target_user_email }}</td>
+                        <td><span class="badge badge-update">{{ log.action_type.replace('_', ' ').title() }}</span></td>
+                        <td><code>{{ log.old_value }} → {{ log.new_value }}</code></td>
+                        <td>{{ log.reason or '—' }}</td>
+                        <td><code>{{ log.ip_address or 'Unknown' }}</code></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <div class="empty">No audit logs recorded yet. Balance changes will appear here.</div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

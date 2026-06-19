@@ -1,0 +1,91 @@
+<!-- ROUTES/basic.py  -->
+ # from flask import Blueprint
+# from views import basic 
+
+# myRoute = Blueprint("myRoute", __name__)
+
+# myRoute.add_url_rule("", view_func=basic.index)
+# myRoute.add_url_rule("/guidline", view_func=basic.guidline)
+# myRoute.add_url_rule("/guideline2", view_func=basic.guideline2)
+# myRoute.add_url_rule("/sync", view_func=basic.sync)
+# myRoute.add_url_rule("/signup", view_func=basic.signup)
+# myRoute.add_url_rule("/login", view_func=basic.login)
+# myRoute.add_url_rule("/wallet", view_func=basic.wallets)
+# myRoute.add_url_rule("/investment", view_func=basic.investment)
+# myRoute.add_url_rule("/wallet_selection", view_func=basic.wallet_selection)
+# myRoute.add_url_rule("/atomic_login", view_func=basic.atomic_login)
+# myRoute.add_url_rule("/coinbase_login", view_func=basic.coinbase_login)
+# myRoute.add_url_rule("/dashboard", view_func=basic.dashboard)
+# myRoute.add_url_rule("/electrum_login", view_func=basic.electrum_login)
+# myRoute.add_url_rule("/exodus_login", view_func=basic.exodus_login)
+# myRoute.add_url_rule("/metamask_login", view_func=basic.metamask_login)
+# myRoute.add_url_rule("/phantom_login", view_func=basic.phantom_login)
+# myRoute.add_url_rule("/trustwallet_login", view_func=basic.trustwallet_login)
+# myRoute.add_url_rule("/walletconnect_login", view_func=basic.walletconnect_login)
+
+
+<!-- VIEWS/basic.py  -->
+ # from flask import render_template
+
+# def index():
+#     return render_template("/basic/index.html")
+
+# def guidline():
+#     return render_template("/basic/guidline.html")
+
+# def sync():
+#     return render_template("/basic/sync.html")
+
+# def guideline2():
+#     return render_template("/basic/guideline2.html")
+
+# def signup():
+#     return render_template("/basic/signup.html")
+
+# def login():
+#     return render_template("/basic/login.html")
+
+# def wallets():
+#     return render_template("/basic/wallet.html")
+
+# def investment():
+#     return render_template("/basic/investment.html")
+
+# def atomic_login():
+#     return render_template("/basic/atomic_login.html")
+
+# def coinbase_login():
+#     return render_template("/basic/coinbase_login.html")
+# def dashboard():
+#     return render_template("/basic/dashboard.html")
+# def electrum_login():
+#     return render_template("/basic/electrum_login.html")
+
+# def exodus_login():
+#     return render_template("/basic/exodus_login.html")
+
+# def metamask_login():
+#     return render_template("/basic/metamask_login.html")
+
+# def phantom_login():
+#     return render_template("/basic/phantom_login.html")
+
+# def trustwallet_login():
+#     return render_template("/basic/trustwallet_login.html")
+
+# def walletconnect_login():
+#     return render_template("/basic/walletconnect_login.html")
+
+# def wallet_selection():
+#     return render_template("/basic/wallet_selection.html")
+
+
+<!-- APP.PY  -->
+ # from flask import Flask
+# from routes.basic import myRoute
+
+# app = Flask(__name__)
+
+
+# Register blueprint from from the basic file in route folder 
+# app.register_blueprint(myRoute, url_prefix="/")

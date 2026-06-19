@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="OmniLend Risk Disclosure. Understand the potential risks associated with using our financial services.">
+    <meta name="robots" content="index, follow">
+    <title>OmniLend | Risk Disclosure</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/signup.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Reuse terms.html styles */
+        :root { --bg-primary: #0a0a0a; --bg-secondary: #111111; --bg-tertiary: #1a1a1a; --text-primary: #ffffff; --text-secondary: #a0a0a0; --accent: #00E676; --border: #2a2a2a; --danger: #ff4444; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: var(--bg-primary); color: var(--text-primary); line-height: 1.7; padding: 24px; }
+        .container { max-width: 800px; margin: 0 auto; }
+        .header { text-align: center; padding: 32px 0; border-bottom: 1px solid var(--border); margin-bottom: 32px; }
+        .header h1 { font-size: 1.8rem; font-weight: 700; margin-bottom: 8px; }
+        .header .updated { color: var(--text-secondary); font-size: 0.9rem; }
+        .section { margin-bottom: 32px; }
+        .section h2 { font-size: 1.3rem; font-weight: 700; margin-bottom: 16px; color: var(--accent); border-left: 3px solid var(--accent); padding-left: 12px; }
+        .section p { margin-bottom: 12px; color: var(--text-secondary); }
+        .section ul { margin-left: 24px; margin-bottom: 12px; color: var(--text-secondary); }
+        .section li { margin-bottom: 6px; }
+        .warning-box { background: rgba(255, 68, 68, 0.1); border: 1px solid rgba(255, 68, 68, 0.3); border-radius: 12px; padding: 16px; margin: 16px 0; color: var(--text-secondary); }
+        .warning-box strong { color: var(--danger); }
+        .footer-note { text-align: center; padding: 24px 0; border-top: 1px solid var(--border); color: var(--text-secondary); font-size: 0.9rem; }
+        .footer-note a { color: var(--accent); text-decoration: none; }
+        @media (max-width: 640px) { body { padding: 16px; } .header h1 { font-size: 1.5rem; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Risk Disclosure</h1>
+            <p class="updated">Last updated: {{ now.strftime('%B %d, %Y') }}</p>
+        </header>
+
+        <div class="warning-box">
+            <strong>⚠️ Important:</strong> Financial services involve inherent risks. Please read this disclosure carefully before using OmniLend.
+        </div>
+
+        <div class="section">
+            <h2>1. General Risk Notice</h2>
+            <p>OmniLend provides a platform for financial management services. All financial activities carry risk, including potential loss of principal. Past performance does not guarantee future results.</p>
+        </div>
+
+        <div class="section">
+            <h2>2. Service Availability Risk</h2>
+            <p>The Service may experience interruptions due to maintenance, technical issues, or external factors beyond our control. While we strive for high availability, we do not guarantee uninterrupted access.</p>
+        </div>
+
+        <div class="section">
+            <h2>3. Account Security Responsibility</h2>
+            <p>You are solely responsible for maintaining the confidentiality of your account credentials. OmniLend will never ask for your password via email or unsolicited messages. Report suspicious activity immediately.</p>
+            <ul>
+                <li>Use strong, unique passwords for your account</li>
+                <li>Enable two-factor authentication where available</li>
+                <li>Never share login credentials with third parties</li>
+                <li>Log out after each session, especially on shared devices</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>4. Transaction Finality</h2>
+            <p>Once a transaction is confirmed and processed, it may not be reversible. Please verify all transaction details before submission. OmniLend is not liable for errors resulting from incorrect user input.</p>
+        </div>
+
+        <div class="section">
+            <h2>5. Regulatory Compliance</h2>
+            <p>Users are responsible for ensuring their use of the Service complies with applicable laws in their jurisdiction. OmniLend does not provide legal, tax, or financial advice.</p>
+        </div>
+
+        <div class="section">
+            <h2>6. Third-Party Dependencies</h2>
+            <p>The Service relies on third-party infrastructure providers, email services, and monitoring tools. Issues with these partners may impact Service availability or functionality.</p>
+        </div>
+
+        <div class="section">
+            <h2>7. Changes to Service Terms</h2>
+            <p>OmniLend reserves the right to modify service features, fee structures, or terms of use with appropriate notice. Continued use after changes constitutes acceptance.</p>
+        </div>
+
+        <div class="section">
+            <h2>8. Limitation of Liability</h2>
+            <p>To the maximum extent permitted by law, OmniLend shall not be liable for indirect, incidental, special, or consequential damages arising from your use of the Service, including but not limited to loss of data, profits, or business opportunities.</p>
+        </div>
+
+        <footer class="footer-note">
+            Questions? <a href="mailto:support@omnilend.app">Contact Support</a> | 
+            <a href="{{ url_for('basic.terms') }}">Terms of Service</a> | 
+            <a href="{{ url_for('basic.privacy') }}">Privacy Policy</a>
+        </footer>
+    </div>
+</body>
+</html>

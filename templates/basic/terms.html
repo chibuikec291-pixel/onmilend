@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="OmniLend Terms of Service. Read our user agreement, account policies, and service guidelines.">
+    <meta name="robots" content="index, follow">
+    <title>OmniLend | Terms of Service</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/signup.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0a0a; --bg-secondary: #111111; --bg-tertiary: #1a1a1a;
+            --text-primary: #ffffff; --text-secondary: #a0a0a0;
+            --accent: #00E676; --border: #2a2a2a;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: var(--bg-primary); color: var(--text-primary); line-height: 1.7; padding: 24px; }
+        .container { max-width: 800px; margin: 0 auto; }
+        .header { text-align: center; padding: 32px 0; border-bottom: 1px solid var(--border); margin-bottom: 32px; }
+        .header h1 { font-size: 1.8rem; font-weight: 700; margin-bottom: 8px; }
+        .header .updated { color: var(--text-secondary); font-size: 0.9rem; }
+        .section { margin-bottom: 32px; }
+        .section h2 { font-size: 1.3rem; font-weight: 700; margin-bottom: 16px; color: var(--accent); border-left: 3px solid var(--accent); padding-left: 12px; }
+        .section p { margin-bottom: 12px; color: var(--text-secondary); }
+        .section ul { margin-left: 24px; margin-bottom: 12px; color: var(--text-secondary); }
+        .section li { margin-bottom: 6px; }
+        .footer-note { text-align: center; padding: 24px 0; border-top: 1px solid var(--border); color: var(--text-secondary); font-size: 0.9rem; }
+        .footer-note a { color: var(--accent); text-decoration: none; }
+        @media (max-width: 640px) { body { padding: 16px; } .header h1 { font-size: 1.5rem; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Terms of Service</h1>
+            <p class="updated">Last updated: {{ now.strftime('%B %d, %Y') }}</p>
+        </header>
+
+        <div class="section">
+            <h2>1. Acceptance of Terms</h2>
+            <p>By accessing or using OmniLend ("the Service"), you agree to be bound by these Terms of Service. If you do not agree, please discontinue use immediately.</p>
+        </div>
+
+        <div class="section">
+            <h2>2. Account Responsibilities</h2>
+            <p>You are responsible for maintaining the confidentiality of your account credentials and for all activities under your account. Notify us immediately of any unauthorized access.</p>
+            <ul>
+                <li>Provide accurate, current information during registration</li>
+                <li>Update your profile as needed to maintain accuracy</li>
+                <li>Do not share your login credentials with third parties</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>3. Service Availability</h2>
+            <p>OmniLend strives for 99.9% uptime but does not guarantee uninterrupted access. Scheduled maintenance will be communicated in advance when possible.</p>
+        </div>
+
+        <div class="section">
+            <h2>4. Prohibited Activities</h2>
+            <p>You agree not to:</p>
+            <ul>
+                <li>Use the Service for illegal purposes or in violation of applicable laws</li>
+                <li>Attempt to bypass security measures or access others' accounts</li>
+                <li>Use automated scripts to interact with the Service without permission</li>
+                <li>Reverse engineer, decompile, or disassemble any part of the Service</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>5. Limitation of Liability</h2>
+            <p>OmniLend provides the Service "as is" without warranties of any kind. To the maximum extent permitted by law, we shall not be liable for indirect, incidental, or consequential damages arising from your use of the Service.</p>
+        </div>
+
+        <div class="section">
+            <h2>6. Modifications to Terms</h2>
+            <p>We may update these Terms periodically. Continued use after changes constitutes acceptance. Material changes will be notified via email or in-app notice.</p>
+        </div>
+
+        <div class="section">
+            <h2>7. Governing Law</h2>
+            <p>These Terms shall be governed by the laws of the jurisdiction in which OmniLend operates, without regard to conflict of law principles.</p>
+        </div>
+
+        <footer class="footer-note">
+            Questions? <a href="mailto:support@omnilend.app">Contact Support</a> | 
+            <a href="{{ url_for('basic.privacy') }}">Privacy Policy</a> | 
+            <a href="{{ url_for('basic.risk') }}">Risk Disclosure</a>
+        </footer>
+    </div>
+</body>
+</html>

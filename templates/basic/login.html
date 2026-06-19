@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="Secure login to access your OmniLend dashboard">
+    <title>OmniLend | Secure Access</title>
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/signup.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- ✅ Inline SVG favicon - no external file needed -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💚</text></svg>">
+    
+    <style>
+        :root {
+            --bg-primary: #000000;
+            --bg-secondary: #0a0e17;
+            --bg-input: #121824;
+            --accent: #00E676;
+            --accent-hover: #00cc66;
+            --accent-glow: rgba(0, 230, 118, 0.15);
+            --text-primary: #FFFFFF;
+            --text-secondary: #8E9AA7;
+            --border: #1F293D;
+            --border-focus: rgba(0, 230, 118, 0.5);
+            --danger: #FF3860;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+            --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        /* ✅ FIXED: Flex column layout for proper footer positioning */
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column; /* ✅ Stack content vertically */
+            background-image: radial-gradient(circle at 50% 50%, rgba(0, 230, 118, 0.08) 0%, transparent 65%);
+            background-attachment: fixed;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        /* ✅ NEW: Wrapper for centered content that grows to fill space */
+        .page-wrapper {
+            flex: 1; /* ✅ Takes available space, pushes footer down */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px 16px;
+            width: 100%;
+        }
+
+        .login-wrapper {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 480px;
+            animation: fadeInUp 0.4s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .login-card {
+            background: rgba(10, 14, 23, 0.85);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-xl);
+            padding: 40px 32px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(12px);
+        }
+
+        .brand-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .brand-header .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 12px;
+        }
+
+        .brand-header .logo span { color: var(--accent); }
+
+        .brand-header h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .brand-header p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .alert-banner {
+            background: rgba(255, 56, 96, 0.12);
+            border: 1px solid rgba(255, 56, 96, 0.3);
+            border-radius: var(--radius-md);
+            padding: 12px 16px;
+            margin-bottom: 20px;
+            font-size: 0.85rem;
+            color: var(--danger);
+            display: none;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .alert-banner.show { display: flex; }
+        .alert-banner i { margin-top: 2px; flex-shrink: 0; }
+
+        .form-group { margin-bottom: 20px; }
+
+        .form-label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-wrapper i {
+            position: absolute;
+            left: 16px;
+            color: var(--text-secondary);
+            font-size: 1rem;
+            pointer-events: none;
+            transition: var(--transition);
+        }
+
+        .input-wrapper input {
+            width: 100%;
+            padding: 14px 16px 14px 48px;
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 0.95rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .input-wrapper input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-glow);
+        }
+
+        .input-wrapper input:focus + i { color: var(--accent); }
+
+        .password-toggle {
+            position: absolute;
+            right: 16px;
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            padding: 4px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .password-toggle:hover { color: var(--accent); }
+
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            font-size: 0.85rem;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-secondary);
+        }
+
+        .remember-me input {
+            accent-color: var(--accent);
+            width: 16px;
+            height: 16px;
+        }
+
+        .forgot-link {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .forgot-link:hover { text-decoration: underline; }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px 20px;
+            background: var(--accent);
+            border: none;
+            border-radius: var(--radius-md);
+            color: #000000;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .submit-btn:hover::before { left: 100%; }
+        .submit-btn:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(0, 230, 118, 0.35);
+        }
+        .submit-btn:active { transform: translateY(0); }
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .submit-btn .spinner {
+            display: none;
+            width: 18px; height: 18px;
+            border: 2px solid rgba(0,0,0,0.3);
+            border-top-color: #000;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        .submit-btn.loading .spinner { display: block; }
+        .submit-btn.loading .btn-text,
+        .submit-btn.loading .btn-icon { display: none; }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .form-footer {
+            text-align: center;
+            margin-top: 24px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .form-footer a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .form-footer a:hover { text-decoration: underline; }
+
+        .security-note {
+            background: rgba(15, 20, 32, 0.6);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 12px 16px;
+            margin-top: 24px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .security-note i { color: var(--accent); margin-top: 2px; flex-shrink: 0; }
+
+        /* ✅ FIXED: Footer styles for flex column layout */
+        .site-footer {
+            text-align: center;
+            padding: 20px 16px;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border);
+            background: rgba(10, 14, 23, 0.95); /* Slight bg to separate from content */
+            width: 100%;
+            flex-shrink: 0; /* ✅ Prevent footer from shrinking */
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 8px;
+        }
+
+        .footer-links a {
+            color: var(--accent);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            text-decoration: underline;
+            color: var(--accent-hover);
+        }
+
+        .footer-copyright {
+            opacity: 0.9;
+        }
+
+        @media (max-width: 480px) {
+            .login-card { padding: 32px 24px; }
+            .brand-header h2 { font-size: 1.3rem; }
+            .form-options { flex-direction: column; align-items: flex-start; gap: 12px; }
+            .site-footer { padding: 16px 12px; font-size: 0.8rem; }
+            .footer-links { gap: 12px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- ✅ NEW: Page wrapper for centered content + footer spacing -->
+    <div class="page-wrapper">
+        <div class="login-wrapper">
+            <div class="login-card">
+                
+                <div class="brand-header">
+                    <div class="logo">OMNI<span>LEND</span></div>
+                    <h2>Welcome Back</h2>
+                    <p>Provide security credentials to unlock active yield nodes.</p>
+                </div>
+
+                <div id="error-banner" class="alert-banner" role="alert" aria-live="assertive">
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                    <span id="error-message"></span>
+                </div>
+
+                <form id="login-form" action="/api/login" method="POST" autocomplete="off" novalidate>
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="login-email">Email Address</label>
+                        <div class="input-wrapper">
+                            <i class="fa-regular fa-envelope"></i>
+                            <input type="email" 
+                                   id="login-email" 
+                                   name="email"
+                                   placeholder="name@domain.com" 
+                                   required
+                                   autocomplete="email"
+                                   aria-describedby="email-error">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="login-password">Security Password</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-lock"></i>
+                            <input type="password" 
+                                   id="login-password" 
+                                   name="password"
+                                   placeholder="••••••••••••" 
+                                   required
+                                   autocomplete="current-password"
+                                   aria-describedby="password-error">
+                            <button type="button" class="password-toggle" id="togglePassword" aria-label="Toggle password visibility">
+                                <i class="fa-regular fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-options">
+                        <label class="remember-me">
+                            <input type="checkbox" name="remember" id="remember">
+                            <span>Remember me</span>
+                        </label>
+                        <a href="/forgot-password" class="forgot-link">Forgot password?</a>
+                    </div>
+
+                    <button type="submit" class="submit-btn" id="submit-btn" aria-busy="false">
+                        <span class="btn-text">Unlock Console</span>
+                        <i class="fa-solid fa-unlock btn-icon"></i>
+                        <div class="spinner"></div>
+                    </button>
+                </form>
+
+                <div class="form-footer">
+                    New to the protocol? <a href="/signup">Create a profile</a>
+                </div>
+
+                <div class="security-note">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span>Your session is encrypted end-to-end. OmniLend never stores your password in plaintext.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ✅ FIXED: Footer now properly anchored to bottom -->
+    <footer class="site-footer">
+        <div class="footer-links">
+            <a href="{{ url_for('basic.terms') }}">Terms</a>
+            <a href="{{ url_for('basic.privacy') }}">Privacy</a>
+            <a href="{{ url_for('basic.risk') }}">Risks</a>
+            <a href="mailto:support@omnilend.app">Support</a>
+        </div>
+        <div class="footer-copyright">
+            &copy; {{ now.year if now else 2024 }} OmniLend. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('login-form');
+            const submitBtn = document.getElementById('submit-btn');
+            const errorBanner = document.getElementById('error-banner');
+            const errorMsg = document.getElementById('error-message');
+            const passwordInput = document.getElementById('login-password');
+            const toggleBtn = document.getElementById('togglePassword');
+            const toggleIcon = toggleBtn.querySelector('i');
+
+            // Password visibility toggle
+            toggleBtn.addEventListener('click', () => {
+                const isPassword = passwordInput.type === 'password';
+                passwordInput.type = isPassword ? 'text' : 'password';
+                toggleIcon.className = isPassword ? 'fa-regular fa-eye-slash' : 'fa-regular fa-eye';
+                toggleBtn.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+            });
+
+            // Form submission
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                hideError();
+
+                // Basic validation
+                const email = document.getElementById('login-email').value.trim();
+                const password = passwordInput.value;
+                
+                if (!email || !password) {
+                    showError('Please enter both email and password');
+                    return;
+                }
+
+                // Loading state
+                setLoading(true);
+
+                try {
+                    // Submit to Flask backend
+                    const formData = new FormData(form);
+                    const response = await fetch(form.action, {
+                        method: 'POST',
+                        body: formData,
+                        headers: {
+                            'Accept': 'application/json',
+                            'X-Requested-With': 'XMLHttpRequest'
+                        },
+                        credentials: 'include' // ✅ Ensure cookies are sent for session management
+                    });
+
+                    const result = await response.json();
+
+                if (response.ok && result.success) {
+                    const redirectUrl = result.redirect || `/dashboard?role=${result.role || 'lender'}`;
+                    
+                    // ✅ PERMANENT FIX (Works on Desktop, DevTools Mobile, & Real Devices):
+                    // 1. credentials: 'include' ensures cookies are always attached
+                    // 2. window.location.replace() prevents back-button session clearing & redirect loops
+                    // 3. 150ms delay gives the browser's cookie jar time to commit Set-Cookie
+                    //    (Critical for DevTools mobile emulation & Safari/Chrome mobile)
+                    setTimeout(() => {
+                        window.location.replace(redirectUrl);
+                    }, 150);
+                } else {
+                    showError(result.error || 'Invalid credentials. Please try again.');
+                }
+                } catch (error) {
+                    console.error('Login error:', error);
+                    showError('Network error. Please check your connection and try again.');
+                } finally {
+                    setLoading(false);
+                }
+            });
+
+            function showError(message) {
+                errorMsg.textContent = message;
+                errorBanner.classList.add('show');
+                errorBanner.setAttribute('aria-hidden', 'false');
+            }
+
+            function hideError() {
+                errorBanner.classList.remove('show');
+                errorBanner.setAttribute('aria-hidden', 'true');
+            }
+
+            function setLoading(loading) {
+                submitBtn.classList.toggle('loading', loading);
+                submitBtn.disabled = loading;
+                submitBtn.setAttribute('aria-busy', loading.toString());
+            }
+        });
+    </script>
+</body>
+</html>
